@@ -1,24 +1,20 @@
-const CACHE = "greenpick-iphone-v17";
+const CACHE = "greenpick-iphone-v18";
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./app.js",
-  "./manifest.webmanifest",
-  "./icon.svg",
+  "./styles.css?v=gp18",
+  "./app.js?v=gp18",
+  "./manifest.webmanifest?v=gp18",
+  "./icon.svg?v=gp18",
+  "./icon-180.png?v=gp18",
   "./img/strawberries.jpg",
   "./img/strawberries-2.jpg",
   "./img/tomatoes.jpg",
   "./img/greens.jpg",
   "./img/parsley.jpg",
   "./img/beans.jpg",
-  "./img/leaf-plate.jpg",
-  "./img/stall-day.jpg",
-  "./img/stall-city.jpg",
   "./img/farm-sunrise.jpg",
-  "./img/farm-anatolia.jpg",
-  "./img/eu-flag.jpg",
-  "./img/dossier-plate.jpg"
+  "./img/farm-anatolia.jpg"
 ];
 
 self.addEventListener("install", (event) => {
@@ -36,26 +32,28 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
-  const live = /index\.html|styles\.css|app\.js|manifest|icon\.svg/.test(url.pathname)
-    || url.pathname.endsWith("/greenpick/")
-    || url.pathname.endsWith("/greenpick");
-  if (live) {
+  if (url.origin !== location.origin) return;
+  const fresh = event.request.mode === "navigate" || /\.(html|css|js|webmanifest)$/.test(url.pathname);
+  if (fresh) {
     event.respondWith(
       fetch(event.request)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((cache) => cache.put(event.request, copy));
-          return res;
-        })
+        .then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(event.request, copy)); return res; })
         .catch(() => caches.match(event.request).then((hit) => hit || caches.match("./index.html")))
     );
     return;
   }
   event.respondWith(
     caches.match(event.request).then((hit) => hit || fetch(event.request).then((res) => {
-      const copy = res.clone();
-      caches.open(CACHE).then((cache) => cache.put(event.request, copy));
-      return res;
-    }).catch(() => caches.match(event.request)))
+      const copy = res.clone(); caches.open(CACHE).then((c) => c.put(event.request, copy)); return res;
+    }))
   );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const target = (event.notification.data && event.notification.data.url) || "./";
+  event.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
+    for (const c of list) { if ("focus" in c) { c.navigate(target); return c.focus(); } }
+    return self.clients.openWindow(target);
+  }));
 });

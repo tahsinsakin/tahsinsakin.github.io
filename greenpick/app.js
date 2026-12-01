@@ -1,412 +1,550 @@
-const KEY = "greenpick.iphone.v16";
-const FENCE_M = 300;
-const STOPAJ_UNREG = 0.02;
-const PLANT = ["Fruit", "Vegetable", "Greens", "Pantry", "Bakery"];
-const CATS = ["All", "Fruit", "Vegetable", "Greens", "Pantry", "Bakery", "Eggs", "Honey"];
-const FARMS = [
-  { id: "valley", name: "Green Valley Farm", farmer: "Elif Yilmaz", phone: "+90 535 777 8899", address: "Kizilay, Ankara", lat: 39.9208, lng: 32.8541, taxRegistered: false },
-  { id: "cankaya", name: "Ahmet's Garden", farmer: "Ahmet Kaya", phone: "+90 532 111 2233", address: "Cankaya, Ankara", lat: 39.9176, lng: 32.8592, taxRegistered: true },
-  { id: "kecioren", name: "Ayse's Greens", farmer: "Ayse Demir", phone: "+90 533 444 5566", address: "Kecioren, Ankara", lat: 39.9262, lng: 32.8601, taxRegistered: false },
-  { id: "yenimahalle", name: "Mehmet's Orchard", farmer: "Mehmet Arslan", phone: "+90 534 222 3344", address: "Yenimahalle, Ankara", lat: 39.9310, lng: 32.8448, taxRegistered: true }
-];
-const SEED = [
-  { id: "p1", farmId: "valley", name: "Strawberries", desc: "Ready to harvest", price: 4.5, stock: 6, cat: "Fruit", eu: "none", harvested: "Ready now", vegan: true },
-  { id: "p2", farmId: "cankaya", name: "Tomatoes", desc: "Harvested today", price: 2.8, stock: 12, cat: "Vegetable", eu: "organic", harvested: "Harvested today", vegan: true },
-  { id: "p3", farmId: "kecioren", name: "Garden lettuce", desc: "Cut this morning", price: 2.4, stock: 8, cat: "Greens", eu: "none", harvested: "This morning", vegan: true },
-  { id: "p4", farmId: "yenimahalle", name: "Apples", desc: "Autumn orchard", price: 2.9, stock: 20, cat: "Fruit", eu: "organic", harvested: "Today", vegan: true },
-  { id: "p5", farmId: "cankaya", name: "Peppers", desc: "Seasonal crate", price: 3.2, stock: 7, cat: "Vegetable", eu: "organic", harvested: "Today", vegan: true },
-  { id: "p6", farmId: "valley", name: "Farm eggs", desc: "Collected this morning", price: 3.6, stock: 24, cat: "Eggs", eu: "none", harvested: "This morning", vegan: false },
-  { id: "p7", farmId: "yenimahalle", name: "Olive oil", desc: "Cold pressed, small batch", price: 14, stock: 10, cat: "Pantry", eu: "organic", harvested: "This week", vegan: true },
-  { id: "p8", farmId: "kecioren", name: "Wildflower honey", desc: "Local frames", price: 9.5, stock: 5, cat: "Honey", eu: "none", harvested: "This season", vegan: false },
-  { id: "p9", farmId: "valley", name: "Village bread", desc: "Wood oven, baked today", price: 2.2, stock: 9, cat: "Bakery", eu: "none", harvested: "Baked today", vegan: true }
-];
-const LABEL = { organic: "EU Organic Certified", conv: "In conversion", none: "Not certified" };
-const PHOTOS = {
-  p1: "./img/strawberries.jpg",
-  p2: "./img/tomatoes.jpg",
-  p3: "./img/greens.jpg",
-  p4: "./img/farm-sunrise.jpg",
-  p5: "./img/parsley.jpg",
-  p6: "./img/stall-day.jpg",
-  p7: "./img/beans.jpg",
-  p8: "./img/stall-city.jpg",
-  p9: "./img/leaf-plate.jpg",
-  valley: "./img/farm-sunrise.jpg",
-  cankaya: "./img/farm-anatolia.jpg",
-  kecioren: "./img/greens.jpg",
-  yenimahalle: "./img/stall-day.jpg"
+/* GreenPick v18 — hiper-yerel hasat: kendin topla + Pazar Kutusu (demo) */
+{
+const KEY = "greenpick.v18";
+const T = {
+  tr: {
+    tabNear: "Yakınında", tabBox: "Kutu", tabTickets: "Biletler", tabProfile: "Profil",
+    demo: "Demo · ödeme ve bildirimler simüle edilir", loc: "Ayrancı, Çankaya · demo konum", locBtn: "Değiştir",
+    nearTitle: "Yakınında toplanmaya hazır", nearLede: "Çiftçiler hasat hazır olduğunda ilan açar. Bileti al, git kendin topla.",
+    all: "Tümü", inRadius: "Bildirim yarıçapında ({r})", further: "Biraz daha uzakta",
+    emptyFeed: "Bu üründe şu an hazır hasat yok. Bildirimin açık kalsın, hazır olunca haber veririz.",
+    away: "ötende", left: "~{kg} kg kaldı", updated: "Çiftçi {m} dk önce güncelledi", from: "Sepet {p}'den",
+    st_bol: "Bol", st_az: "Az kaldı", st_son: "Bitmek üzere", vegan: "Vegan üretim beyanı", fav: "Çiftliği favorile",
+    notifTitle: "{e} {d} ötende toplanmaya hazır {p}", notifSub: "{f} · {kg} kg · bilet {p}'den",
+    farmer: "Çiftçi", basket: "Sepet seç", basketS: "Küçük", basketM: "Orta", basketL: "Büyük",
+    basketSn: "~1 kg", basketMn: "~2 kg", basketLn: "~4 kg", slot: "Saat dilimi", slotLeft: "{n} yer", full: "Dolu",
+    guarantee: "Bulamazsan iade: Ürün bitmişse tek dokunuşla paranı geri al, üstüne 25 ₺ kredi.",
+    escrow: "Ödemen emanette bekler; kapıda biletini okuttuğunda çiftçiye geçer.",
+    consent: "Ön bilgilendirme formunu ve mesafeli satış sözleşmesini okudum, kabul ediyorum.", legalLink: "Metinler",
+    pay: "Öde ve bileti al · {p}", payNote: "Demo: gerçek kart bilgisi istenmez, para çekilmez.", credit: "{c} kredi düşüldü",
+    soldOut: "Bu ilan tükendi.", tickets: "Biletlerim", ticket: "Hasat Bileti", noTickets: "Henüz biletin yok. Yakınındaki hasada göz at.",
+    goNear: "Yakınındaki hasada bak", active: "Aktif", used: "Kullanıldı", refunded: "İade edildi", past: "Geçmiş",
+    exact: "Tam konum", gate: "Giriş", directions: "Yol tarifi", apple: "Apple Haritalar", google: "Google Haritalar",
+    scan: "Kapıda okut (demo)", scanned: "Bilet okutuldu. İyi hasatlar!", refund: "Ürün bitmişti, iade al",
+    refundedMsg: "{p} iade edildi ve 25 ₺ kredi eklendi.", share: "Arkadaşına gönder", shared: "Bilet bilgisi kopyalandı.",
+    showGate: "Bu kodu kapıda çiftçiye göster.", walletCredit: "Kredin: {c}", demoQr: "Demo QR",
+    boxTitle: "Pazar Kutusu", boxLede: "Favori çiftliğinden mevsim sebze ve meyvesi, her pazar sabahı kapında.",
+    pickFarm: "Çiftlik", size: "Kutu boyu", sizeS: "Küçük", sizeM: "Orta", sizeL: "Büyük", sizeSn: "1–2 kişi", sizeMn: "3–4 kişi", sizeLn: "5+ kişi",
+    plan: "Plan", weekly: "Her pazar", weeklyN: "Abonelik", flex: "Esnek", flexN: "Sadece seçtiğim hafta",
+    defaultBox: "Bu haftanın kutusu (çiftçinin seçimi)", subscribe: "Başlat · haftalık {p}", order: "Bu pazar için sipariş ver · {p}",
+    boxConsent: "Aboneliği istediğim an uygulamadan iptal edebileceğimi biliyorum; ön bilgilendirme ve mesafeli satış metinlerini kabul ediyorum.",
+    nextDelivery: "Sonraki teslimat", delWindow: "Pazar {d} · 09:00–12:00", cutoff: "Değişiklik için kalan süre", cutoffAt: "Cuma 21:00'de kapanır",
+    locked: "Bu haftanın kutusu hazırlanıyor; değişiklikler gelecek haftaya geçer.",
+    swap: "Değiştir", swapped: "{a} yerine {b} geldi", skip: "Bu haftayı atla", unskip: "Atlamayı geri al", skipped: "Bu hafta atlandı. Ücret alınmayacak.",
+    pause: "Duraklat", resume: "Devam ettir", paused: "Abonelik duraklatıldı.", cancel: "Aboneliği iptal et", cancelSure: "Evet, iptal et",
+    cancelled: "Abonelik iptal edildi. Kendi kendine yeniden başlamaz; onay e-postası gönderilir (demo).", keep: "Vazgeç",
+    profile: "Profil", guest: "Misafir kullanıcı", lang: "Dil", notifs: "Bildirimler", products: "Hangi ürünler?", radius: "Yarıçap",
+    delivery: "Bildirim sıklığı", instant: "Anında", instantN: "Favori çiftlik + seçtiğin ürünler", digest: "Günlük özet", digestN: "Her sabah 08:00",
+    quiet: "Sessiz saatler (22:00–08:00)", enablePush: "Telefon bildirimlerini aç", pushOk: "Bildirim izni verildi. Örnek bildirim gönderildi.",
+    pushNo: "İzin verilmedi. Ayarlar'dan açabilirsin.", pushNA: "Bu tarayıcı bildirim desteklemiyor. iPhone'da önce Paylaş → Ana Ekrana Ekle.",
+    farmerMode: "Çiftçi misin? 30 saniyede ilan aç", about: "GreenPick nedir?", how: "Kendin topla nasıl çalışır", boxInfo: "Pazar Kutusu", forFarmers: "Çiftçiler için", legal: "KVKK ve sözleşmeler",
+    reset: "Demo verilerini sıfırla", resetDone: "Demo verileri sıfırlandı.",
+    locTitle: "Konum", locLede: "Konumunu yalnızca yakındaki hasadı göstermek için kullanırız. İstersen semtini yaz.",
+    useGps: "Konumumu kullan", gpsOk: "Konum alındı. Demo mesafeler korunuyor.", gpsNo: "Konum alınamadı. Semtini yazabilirsin.", district: "Semt / ilçe", save: "Kaydet",
+    notifList: "Bildirimler", noNotifs: "Henüz bildirim yok.",
+    fTitle: "Hasat ilanı aç", fLede: "Üç adım: ürün, yarıçap, miktar. Yayınlayınca yarıçaptaki herkese bildirim gider.",
+    fStep1: "1 · Ne hazır?", fStep2: "2 · Kime haber verelim?", fStep3: "3 · Ne kadar, kaç kişi?", reach: "~{n} kişiye bildirim gider",
+    reachNote: "Demo tahmin: yarıçaptaki bildirim açık GreenPick kullanıcıları.", kg: "Hazır miktar (kg)", cap: "Saat başı kişi",
+    prices: "Sepet fiyatları (₺)", slots: "Bugün açık saatler", note: "Toplayıcılara not", notePh: "Ör. arka kapıdan girin, eldiven bizde.",
+    publish: "Yayınla", published: "İlanın yayında. ~{n} kişiye bildirim gitti.", myListings: "Yayındaki ilanların", markDone: "Bitti olarak işaretle",
+    doneMsg: "İlan kapatıldı. Kullanılmamış biletlere otomatik iade gider.", yourGarden: "Senin bahçen", pickProduct: "Önce ürünü seç.",
+    p_cilek: "çilek", p_domates: "domates", p_yesillik: "yeşillik", p_fasulye: "taze fasulye", p_maydanoz: "maydanoz",
+    P_cilek: "Çilek", P_domates: "Domates", P_yesillik: "Yeşillik", P_fasulye: "Taze fasulye", P_maydanoz: "Maydanoz",
+    back: "Geri", today: "bugün", days: "g", hours: "sa", mins: "dk", foot: "© 2026 Tahsin Sakin · GreenPick demo"
+  },
+  en: {
+    tabNear: "Nearby", tabBox: "Box", tabTickets: "Tickets", tabProfile: "Profile",
+    demo: "Demo · payments and alerts are simulated", loc: "Ayrancı, Çankaya · demo location", locBtn: "Change",
+    nearTitle: "Ready to pick near you", nearLede: "Farmers post when the harvest is ready. Get a ticket, go pick it yourself.",
+    all: "All", inRadius: "Inside your alert radius ({r})", further: "A bit further",
+    emptyFeed: "Nothing ready for this crop right now. Keep alerts on and we'll tell you.",
+    away: "away", left: "~{kg} kg left", updated: "Farmer updated {m} min ago", from: "Basket from {p}",
+    st_bol: "Plenty", st_az: "Running low", st_son: "Almost gone", vegan: "Vegan-grown (farmer's statement)", fav: "Favourite this farm",
+    notifTitle: "{e} {p} ready to pick {d} away", notifSub: "{f} · {kg} kg · tickets from {p}",
+    farmer: "Farmer", basket: "Choose a basket", basketS: "Small", basketM: "Medium", basketL: "Large",
+    basketSn: "~1 kg", basketMn: "~2 kg", basketLn: "~4 kg", slot: "Time slot", slotLeft: "{n} spots", full: "Full",
+    guarantee: "Can't find it, money back: if the crop is gone, one tap refunds you plus ₺25 credit.",
+    escrow: "Your payment is held and released to the farmer when your ticket is scanned at the gate.",
+    consent: "I have read and accept the pre-contract information and the distance sales agreement.", legalLink: "Documents",
+    pay: "Pay and get ticket · {p}", payNote: "Demo: no card details, no money taken.", credit: "{c} credit applied",
+    soldOut: "This listing is sold out.", tickets: "My tickets", ticket: "Harvest Ticket", noTickets: "No tickets yet. Browse the harvest near you.",
+    goNear: "See harvest nearby", active: "Active", used: "Used", refunded: "Refunded", past: "Past",
+    exact: "Exact location", gate: "Entrance", directions: "Directions", apple: "Apple Maps", google: "Google Maps",
+    scan: "Scan at the gate (demo)", scanned: "Ticket scanned. Happy picking!", refund: "Crop was gone, refund me",
+    refundedMsg: "{p} refunded and ₺25 credit added.", share: "Send to a friend", shared: "Ticket details copied.",
+    showGate: "Show this code to the farmer at the gate.", walletCredit: "Your credit: {c}", demoQr: "Demo QR",
+    boxTitle: "Sunday Box", boxLede: "Seasonal produce from your favourite farm, at your door every Sunday morning.",
+    pickFarm: "Farm", size: "Box size", sizeS: "Small", sizeM: "Medium", sizeL: "Large", sizeSn: "1–2 people", sizeMn: "3–4 people", sizeLn: "5+ people",
+    plan: "Plan", weekly: "Every Sunday", weeklyN: "Subscription", flex: "Flex", flexN: "Only weeks I choose",
+    defaultBox: "This week's box (farmer's pick)", subscribe: "Start · {p} weekly", order: "Order for this Sunday · {p}",
+    boxConsent: "I know I can cancel any time in the app; I accept the pre-contract information and distance sales agreement.",
+    nextDelivery: "Next delivery", delWindow: "Sunday {d} · 09:00–12:00", cutoff: "Time left to make changes", cutoffAt: "Closes Friday 21:00",
+    locked: "This week's box is being packed; changes apply from next week.",
+    swap: "Swap", swapped: "{b} instead of {a}", skip: "Skip this week", unskip: "Undo skip", skipped: "This week is skipped. You won't be charged.",
+    pause: "Pause", resume: "Resume", paused: "Subscription paused.", cancel: "Cancel subscription", cancelSure: "Yes, cancel",
+    cancelled: "Subscription cancelled. It will not restart on its own; a confirmation email is sent (demo).", keep: "Keep it",
+    profile: "Profile", guest: "Guest user", lang: "Language", notifs: "Alerts", products: "Which crops?", radius: "Radius",
+    delivery: "Alert frequency", instant: "Instant", instantN: "Favourite farms + chosen crops", digest: "Daily digest", digestN: "Every morning 08:00",
+    quiet: "Quiet hours (22:00–08:00)", enablePush: "Turn on phone notifications", pushOk: "Permission granted. A sample alert was sent.",
+    pushNo: "Permission denied. You can enable it in Settings.", pushNA: "This browser can't show notifications. On iPhone, first Share → Add to Home Screen.",
+    farmerMode: "Are you a farmer? Post in 30 seconds", about: "What is GreenPick?", how: "How pick-your-own works", boxInfo: "Sunday Box", forFarmers: "For farmers", legal: "Privacy and terms",
+    reset: "Reset demo data", resetDone: "Demo data reset.",
+    locTitle: "Location", locLede: "We only use your location to show harvest nearby. You can type your district instead.",
+    useGps: "Use my location", gpsOk: "Location received. Demo distances are kept.", gpsNo: "Couldn't get location. Type your district instead.", district: "District", save: "Save",
+    notifList: "Alerts", noNotifs: "No alerts yet.",
+    fTitle: "Post a harvest", fLede: "Three steps: crop, radius, amount. Everyone in the radius is alerted when you publish.",
+    fStep1: "1 · What's ready?", fStep2: "2 · Who should we tell?", fStep3: "3 · How much, how many people?", reach: "~{n} people will be alerted",
+    reachNote: "Demo estimate: GreenPick users with alerts on inside the radius.", kg: "Ready amount (kg)", cap: "People per hour",
+    prices: "Basket prices (₺)", slots: "Open hours today", note: "Note for pickers", notePh: "E.g. use the back gate, gloves provided.",
+    publish: "Publish", published: "You're live. ~{n} people alerted.", myListings: "Your live listings", markDone: "Mark as picked out",
+    doneMsg: "Listing closed. Unused tickets are refunded automatically.", yourGarden: "Your garden", pickProduct: "Choose a crop first.",
+    p_cilek: "strawberries", p_domates: "tomatoes", p_yesillik: "greens", p_fasulye: "green beans", p_maydanoz: "parsley",
+    P_cilek: "Strawberries", P_domates: "Tomatoes", P_yesillik: "Greens", P_fasulye: "Green beans", P_maydanoz: "Parsley",
+    back: "Back", today: "today", days: "d", hours: "h", mins: "min", foot: "© 2026 Tahsin Sakin · GreenPick demo"
+  }
 };
-const FALLBACK = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 10"><rect width="16" height="10" fill="#1A2E1C"/><path d="M8 2c2.4 1.4 3.6 3.6 3.2 5.8-1.6-.5-2.8-1.6-3.2-3-.4 1.4-1.6 2.5-3.2 3C4.4 5.6 5.6 3.4 8 2z" fill="#7CB518"/></svg>');
-const ORIGIN = { lat: 39.9228, lng: 32.8560 };
+const EMOJI = { cilek: "🍓", domates: "🍅", yesillik: "🥬", fasulye: "🫛", maydanoz: "🌿" };
+const PRODUCTS = ["cilek", "domates", "yesillik", "fasulye", "maydanoz"];
+const IMG = { cilek: "strawberries.jpg", domates: "tomatoes.jpg", yesillik: "greens.jpg", fasulye: "beans.jpg", maydanoz: "parsley.jpg" };
 
-function shot(p) { return (p && p.photo) || (p && PHOTOS[p.id]) || FALLBACK; }
-function img(src, alt) {
-  return '<img src="' + src + '" alt="' + (alt || "") + '" loading="lazy" onerror="this.onerror=null;this.src=\'' + FALLBACK + '\'" />';
-}
-function blank() {
-  return { role: "CUSTOMER", products: SEED.map((p) => ({ ...p })), orders: [], notifs: [], fenceSeen: {}, favs: {}, harvestPhoto: "", vegan: false, simple: false, radiusM: 1000, cat: "All", lastGps: ORIGIN };
-}
-function load() {
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (!raw) return blank();
-    const saved = JSON.parse(raw);
-    if (!Array.isArray(saved.products)) return blank();
-    return Object.assign(blank(), saved);
-  } catch (err) {
-    console.error("GreenPick state reset", err);
-    return blank();
-  }
-}
-let S = load();
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (err) { console.error("GreenPick save failed", err); } }
-function hav(a, b, c, d) {
-  const R = 6371000;
-  const t = (x) => x * Math.PI / 180;
-  const x = t(c - a);
-  const y = t(d - b);
-  const q = Math.sin(x / 2) ** 2 + Math.cos(t(a)) * Math.cos(t(c)) * Math.sin(y / 2) ** 2;
-  return 2 * R * Math.asin(Math.sqrt(q));
-}
-function farm(id) { return FARMS.find((f) => f.id === id); }
-function prod(id) { return S.products.find((p) => p.id === id); }
-function money(n) { return Number(n).toFixed(2) + " €"; }
-function co2(km) { return Number(((Math.max(Number(km) || 0, 8) - Number(km || 0)) * 0.12 + 0.35).toFixed(3)); }
-function tax(f, base) {
-  const rate = f && f.taxRegistered ? 0 : STOPAJ_UNREG;
-  const amount = Math.round(base * rate * 100) / 100;
-  return { rate, tax: amount, net: Math.round((base - amount) * 100) / 100 };
-}
-function hash(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return (h % 1000) / 1000; }
-function jitter(f) { return { lat: f.lat + (hash(f.id) - 0.5) * 0.008, lng: f.lng + (hash(f.id + "x") - 0.5) * 0.008 }; }
-async function sha(text) {
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
-}
+/* Demo verisi: kurgusal bahçeler, Ankara çevresi */
+const SEED = [
+  { id: "dikmen-cilek", p: "cilek", farm: "Dikmen Vadisi Bahçesi", who: "Ayşe Kaya", m: 300, st: "bol", kg: 18, upd: 12, img: "strawberries.jpg", price: [90, 160, 280], lat: 39.8892, lng: 32.8461, gate: { tr: "Vadi yolu 14, yeşil bahçe kapısı", en: "Vadi Rd 14, green garden gate" }, note: { tr: "Kasalar kapının yanında. Dalında yemek serbest!", en: "Crates by the gate. Tasting on the plant is free!" }, slots: [["10:00–11:00", 6, 2], ["11:00–12:00", 6, 5], ["16:00–17:00", 6, 6], ["17:00–18:00", 6, 6]] },
+  { id: "incek-domates", p: "domates", farm: "İncek Bostanı", who: "Mehmet Demir", m: 850, st: "az", kg: 9, upd: 34, img: "tomatoes.jpg", price: [70, 120, 210], lat: 39.8270, lng: 32.7395, gate: { tr: "Bostan sokak sonu, ahşap kapı", en: "End of Bostan St, wooden gate" }, note: { tr: "Domatesleri saplarıyla koparın lütfen.", en: "Please pick tomatoes with the stem." }, slots: [["09:00–10:00", 4, 1], ["17:00–18:00", 4, 3]] },
+  { id: "oran-yesillik", p: "yesillik", farm: "Oran Hobi Bahçeleri", who: "Zeynep Arslan", m: 1200, st: "bol", kg: 25, upd: 5, img: "greens.jpg", price: [45, 80, 140], lat: 39.8550, lng: 32.8290, gate: { tr: "Parsel 7, mavi tabela", en: "Plot 7, blue sign" }, note: { tr: "Makas ve poşet bizden.", en: "Scissors and bags provided." }, slots: [["08:00–09:00", 8, 8], ["18:00–19:00", 8, 4]] },
+  { id: "golbasi-fasulye", p: "fasulye", farm: "Gölbaşı Ekoloji Çiftliği", who: "Hasan ve Elif Yıldız", m: 4800, st: "bol", kg: 40, upd: 58, img: "beans.jpg", price: [60, 110, 190], lat: 39.7920, lng: 32.8060, gate: { tr: "Mogan yolu 3. km, çiftlik tabelası", en: "Mogan road km 3, farm sign" }, note: { tr: "Otopark girişte. Çocuklar için gölgelik var.", en: "Parking at the entrance. Shaded area for kids." }, slots: [["10:00–12:00", 10, 7], ["14:00–16:00", 10, 10]] },
+  { id: "mogan-cilek", p: "cilek", farm: "Mogan Çilek Tarlası", who: "Kemal Öz", m: 6500, st: "son", kg: 3, upd: 20, img: "strawberries-2.jpg", price: [85, 150, 260], lat: 39.7760, lng: 32.7900, gate: { tr: "Göl kenarı, sarı kapı", en: "Lakeside, yellow gate" }, note: { tr: "Son sıralar kaldı, erken gelin.", en: "Last rows left, come early." }, slots: [["09:00–10:00", 5, 1]] }
+];
+const FARMS = [
+  { id: "golbasi", name: "Gölbaşı Ekoloji Çiftliği", who: "Hasan ve Elif Yıldız", km: 4.8, img: "farm-sunrise.jpg", items: ["domates", "fasulye", "yesillik", "maydanoz", "kabak", "salatalik"] },
+  { id: "incek", name: "İncek Bostanı", who: "Mehmet Demir", km: 0.85, img: "farm-anatolia.jpg", items: ["domates", "biber", "yesillik", "maydanoz", "patlican", "fasulye"] }
+];
+const ITEM = { domates: ["Domates", "Tomatoes"], fasulye: ["Taze fasulye", "Green beans"], yesillik: ["Yeşillik demeti", "Greens bunch"], maydanoz: ["Maydanoz", "Parsley"], kabak: ["Kabak", "Courgette"], salatalik: ["Salatalık", "Cucumber"], biber: ["Biber", "Peppers"], patlican: ["Patlıcan", "Aubergine"], pirasa: ["Pırasa", "Leek"], havuc: ["Havuç", "Carrot"] };
+const ALT = ["pirasa", "havuc", "biber", "kabak", "salatalik", "patlican"];
+const BOXP = [350, 520, 750];
+
+const fresh = () => ({ lang: "tr", favs: ["dikmen-cilek"], tickets: [], credit: 0, notifs: [], sub: null, prefs: { products: ["cilek", "domates", "yesillik"], radius: 2000, mode: "instant", quiet: true }, mine: [], demoHidden: false, district: "", sold: {} });
+let S = fresh();
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch (e) {}
+const qs = new URLSearchParams(location.search).get("lang");
+if (qs === "en" || qs === "tr") S.lang = qs;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
 const $ = (id) => document.getElementById(id);
-function html(id, value) { const el = $(id); if (el) el.innerHTML = value; }
-function text(id, value) { const el = $(id); if (el) el.textContent = value; }
-function origin() { return S.lastGps || ORIGIN; }
-function metres(f) { const o = origin(); return hav(o.lat, o.lng, f.lat, f.lng); }
-function dist(m) { return m < 950 ? Math.round(m) + " m" : (m / 1000).toFixed(1) + " km"; }
-function plant(p) { return p.vegan !== false && (PLANT.indexOf(p.cat) !== -1 || p.vegan === true); }
-function toast(msg) {
-  const el = $("toast");
-  if (!el) return;
-  el.textContent = msg;
-  el.classList.remove("hidden");
-  clearTimeout(toast._t);
-  toast._t = setTimeout(() => el.classList.add("hidden"), 2200);
+const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const t = (k, vars) => { let s = (T[S.lang] && T[S.lang][k]) || T.tr[k] || k; if (vars) for (const v in vars) s = s.split("{" + v + "}").join(vars[v]); return s; };
+const L = (o) => (o && typeof o === "object" ? o[S.lang] || o.tr : o);
+const tl = (n) => (S.lang === "tr" ? n.toLocaleString("tr-TR") + " ₺" : "₺" + n.toLocaleString("en-GB"));
+const dist = (m) => (m < 1000 ? m + " m" : (m / 1000).toLocaleString(S.lang === "tr" ? "tr-TR" : "en-GB", { maximumFractionDigits: 1 }) + " km");
+const live = (msg) => { $("live").textContent = ""; setTimeout(() => { $("live").textContent = msg; }, 30); };
+
+function listings() {
+  const all = S.mine.concat(SEED);
+  return all.map((l) => {
+    const sold = S.sold[l.id] || {};
+    return Object.assign({}, l, { kg: Math.max(0, l.kg - (sold.kg || 0)), slots: l.slots.map((s, i) => [s[0], s[1], Math.max(0, s[2] - ((sold.slots || {})[i] || 0))]) });
+  }).filter((l) => !l.closed);
 }
-function visible() {
-  const q = (($("q") || {}).value || "").trim().toLowerCase();
-  return S.products.filter((p) => {
-    if (p.stock <= 0) return false;
-    if (S.vegan && !plant(p)) return false;
-    if (S.cat && S.cat !== "All" && p.cat !== S.cat) return false;
-    if (q && !(p.name + " " + p.desc + " " + ((farm(p.farmId) || {}).name || "")).toLowerCase().includes(q)) return false;
-    return true;
-  }).map((p) => ({ p, f: farm(p.farmId), m: farm(p.farmId) ? metres(farm(p.farmId)) : 99999 })).sort((a, b) => a.m - b.m);
-}
-function show(id) {
-  const page = $(id);
-  const pager = $("pager");
-  if (!page || !pager) return;
-  const go = () => {
-    try { pager.scrollTo({ left: page.offsetLeft, behavior: "smooth" }); }
-    catch (err) { pager.scrollLeft = page.offsetLeft; }
-    page.scrollTop = 0;
-  };
-  go();
-  requestAnimationFrame(go);
-  document.querySelectorAll(".tabbar button").forEach((btn) => btn.classList.toggle("on", btn.getAttribute("data-go") === id));
-}
-function heart(on) {
-  return '<svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.5-8.2C.7 10.2 1.2 7 3.6 5.6 5.4 4.6 7.7 5 9 6.4L12 9l3-2.6C16.3 5 18.6 4.6 20.4 5.6c2.4 1.4 2.9 4.6 1.1 7.2C19 16.4 12 21 12 21Z" fill="' + (on ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="1.8"/></svg>';
-}
-function card(row) {
-  const p = row.p;
-  const f = row.f || { name: "Farm", farmer: "Grower" };
-  const liked = !!S.favs[p.id];
-  return '<article class="pcard"><button type="button" class="fav' + (liked ? " on" : "") + '" data-act="fav" data-id="' + p.id + '" aria-label="Favorite">' + heart(liked) + '</button><div class="media">' + img(shot(p), p.name) + '</div><div class="body"><div class="row"><strong>' + p.name + '</strong><span class="price">' + money(p.price) + ' / kg</span></div><p class="meta">' + p.desc + ' · <span class="dist">' + dist(row.m) + '</span></p><p class="meta">From ' + f.name + ' · ' + f.farmer + '</p><span class="badge">' + (p.harvested || "Available now") + '</span> <span class="badge">' + (LABEL[p.eu] || "Not certified") + '</span><p class="lockline">Exact GPS locked until payment</p><div class="cta"><button type="button" class="btn" data-act="buy" data-id="' + p.id + '">See & buy</button></div></div></article>';
-}
-function chips(id) {
-  const box = $(id);
-  if (!box) return;
-  box.innerHTML = CATS.map((c) => '<button type="button" class="chip' + (S.cat === c ? " on" : "") + '" data-act="cat" data-cat="' + c + '">' + c + "</button>").join("");
-}
-function renderHome() {
-  chips("home-cats");
-  const list = visible();
-  const first = list[0];
-  html("home-hero", first ? card(first) : '<div class="lock">Nothing listed in this filter.</div>');
-  html("home-list", list.slice(1, 5).map(card).join(""));
-  if (first) text("miles-n", dist(first.m));
-  const plantLots = S.products.filter((p) => p.stock > 0 && plant(p)).length;
-  const live = S.products.filter((p) => p.stock > 0).length;
-  text("vegan-n", live ? Math.round((plantLots / live) * 100) + "%" : "—");
-  const saved = S.orders.reduce((n, o) => n + Number(o.carbon || 0), 0);
-  text("co2-n", saved.toFixed(2) + " kg");
-}
-function renderExplore() {
-  chips("explore-cats");
-  const list = visible();
-  html("explore-list", list.length ? list.map(card).join("") : '<div class="lock">No matches. Try All.</div>');
-}
-function renderMap() {
-  const o = origin();
-  const frame = $("map-frame");
-  if (frame) frame.src = "https://www.openstreetmap.org/export/embed.html?bbox=" + (o.lng - 0.08) + "%2C" + (o.lat - 0.05) + "%2C" + (o.lng + 0.08) + "%2C" + (o.lat + 0.05) + "&layer=mapnik&marker=" + o.lat + "%2C" + o.lng;
-  html("pinrow", visible().slice(0, 6).map((r) => '<button type="button" class="pin" data-act="buy" data-id="' + r.p.id + '">' + r.p.name + " · " + dist(r.m) + "</button>").join(""));
-  html("farm-cards", FARMS.map((f) => {
-    const lots = S.products.filter((p) => p.farmId === f.id && p.stock > 0);
-    const j = jitter(f);
-    return '<article class="pcard"><div class="media">' + img(PHOTOS[f.id] || FALLBACK, f.name) + '</div><div class="body"><div class="row"><strong>' + f.name + '</strong><span class="dist">' + dist(metres(f)) + '</span></div><p class="meta">' + f.farmer + "</p><p class=\"meta\">" + (lots.map((p) => p.name).join(" · ") || "No harvest today") + "</p><p class=\"lockline\">Offset pin " + j.lat.toFixed(3) + ", " + j.lng.toFixed(3) + " · exact GPS locked</p></div></article>";
-  }).join(""));
-}
-function renderOrders() {
-  const box = $("order-list");
-  if (!box) return;
-  if (!S.orders.length) { box.innerHTML = '<div class="lock">No purchases yet.</div>'; return; }
-  box.innerHTML = S.orders.map((o) => {
-    const p = prod(o.productId) || { name: "lot" };
-    const f = farm(o.farmId);
-    const loc = o.unlocked && f
-      ? (f.address + " · " + f.lat.toFixed(5) + ", " + f.lng.toFixed(5) + " · " + f.phone)
-      : "Location and phone locked";
-    return '<article class="pcard"><div class="media">' + img(shot(p), p.name) + '</div><div class="body"><div class="row"><strong>' + p.name + '</strong><span class="price">' + money(o.base) + '</span></div><p class="meta">' + o.status + " · " + dist((o.km || 0.3) * 1000) + " · est. " + o.carbon + " kg CO₂e</p><p class=\"meta\">" + loc + "</p><p class=\"meta\">Code <code>" + o.nfcSecret + "</code></p><button type=\"button\" class=\"btn ghost\" data-act=\"nfc-fill\" data-id=\"" + o.id + "\">Fill handover</button></div></article>";
-  }).join("");
-}
-function renderNotifs() {
-  html("notif-list", S.notifs.slice(0, 6).map((n) => '<article class="pcard"><div class="body"><strong>' + n.title + '</strong><p class="meta">' + n.body + '</p></div></article>').join("") || '<p class="meta">No alerts yet. A ping fires only inside 300 m.</p>');
-}
-function renderMore() {
-  const avg = S.orders.length ? S.orders.reduce((n, o) => n + Number(o.km || 0), 0) / S.orders.length : 0;
-  const plantLots = S.products.filter((p) => p.stock > 0 && plant(p)).length;
-  const live = S.products.filter((p) => p.stock > 0).length;
-  html("impact-grid",
-    '<div class="stat"><span>Farms</span><b>' + FARMS.length + "</b></div>" +
-    '<div class="stat"><span>Live lots</span><b>' + live + "</b></div>" +
-    '<div class="stat"><span>Plant-based</span><b>' + plantLots + "</b></div>" +
-    '<div class="stat"><span>Orders</span><b>' + S.orders.length + "</b></div>" +
-    '<div class="stat"><span>Avg km</span><b>' + avg.toFixed(2) + "</b></div>" +
-    '<div class="stat"><span>Fence</span><b>300 m</b></div>');
-  const grower = S.role === "FARMER";
-  document.documentElement.classList.toggle("grower", grower);
-  text("who-role", grower ? "Grower" : "Buyer");
-  text("who-name", grower ? "Elif Yilmaz" : "Guest");
-  text("who-sub", grower ? "Green Valley Farm · list what is ready" : "Ankara · exact GPS stays locked until payment");
-  const veganBtn = $("btn-vegan");
-  const simpleBtn = $("btn-simple");
-  const buyer = $("role-c");
-  const growerBtn = $("role-f");
-  if (veganBtn) veganBtn.classList.toggle("on", !!S.vegan);
-  if (simpleBtn) simpleBtn.classList.toggle("on", !!S.simple);
-  if (buyer) buyer.classList.toggle("on", !grower);
-  if (growerBtn) growerBtn.classList.toggle("on", grower);
-}
-function chrome() { document.documentElement.classList.toggle("simple", !!S.simple); }
-function paint() { chrome(); renderHome(); renderExplore(); renderMap(); renderOrders(); renderNotifs(); renderMore(); }
-function setRole(role) { S.role = role === "FARMER" ? "FARMER" : "CUSTOMER"; save(); paint(); toast(S.role === "FARMER" ? "Grower mode" : "Buyer mode"); }
-function openBuy(pid) {
-  const p = prod(pid);
-  if (!p) { toast("That harvest is gone."); return; }
-  const f = farm(p.farmId) || { name: "Farm", farmer: "Grower", taxRegistered: false };
-  $("buy-pid").value = pid;
-  text("buy-title", p.name);
-  text("buy-farm", f.farmer + " · " + f.name + " · " + dist(metres(f)) + " · " + (LABEL[p.eu] || "Not certified") + " · GPS locked");
-  const hero = $("buy-hero");
-  const cap = $("buy-cap");
-  if (hero) { hero.src = shot(p); hero.alt = p.name; }
-  if (cap) cap.textContent = p.name + " · address opens after payment";
-  $("buy-qty").value = 1;
-  $("buy-form").classList.remove("hidden");
-  $("buy-empty-go").classList.add("hidden");
-  html("buy-msg", "");
-  quote();
-  show("screen-orders");
-}
-function quote() {
-  const p = prod(($("buy-pid") || {}).value);
-  if (!p) return;
-  const f = farm(p.farmId);
-  const qty = Math.max(1, Number(($("buy-qty") || {}).value || 1));
-  const base = p.price * qty;
-  const t = tax(f, base);
-  const km = Number(($("buy-km") || {}).value || 0.3);
-  html("quote-box", '<div class="quote"><div class="line"><span>Amount</span><span>' + money(base) + '</span></div><div class="line"><span>Withholding</span><span>' + money(t.tax) + '</span></div><div class="line"><span>Grower net</span><span>' + money(t.net) + '</span></div><div class="line"><span>Est. CO₂e avoided</span><span>' + co2(km) + ' kg</span></div><div class="line"><span>Plant-based</span><span>' + (plant(p) ? "Yes" : "No") + "</span></div></div><p class=\"fine\">Estimate only. Payment unlocks the farm point. This is not a zero-carbon certificate.</p>");
-}
-async function payNow() {
-  const p = prod(($("buy-pid") || {}).value);
-  if (!p) { html("buy-msg", '<div class="err">Pick a harvest first.</div>'); return; }
-  const f = farm(p.farmId);
-  if (!f) { html("buy-msg", '<div class="err">Farm record missing for this lot.</div>'); return; }
-  const qty = Math.max(1, Number(($("buy-qty") || {}).value || 1));
-  if (qty > p.stock) { html("buy-msg", '<div class="err">Only ' + p.stock + " kg left.</div>"); return; }
-  const pan = String(($("buy-pan") || {}).value || "").replace(/\s/g, "");
-  if (!/^\d{13,19}$/.test(pan)) { html("buy-msg", '<div class="err">Check the card number.</div>'); return; }
-  if (pan.endsWith("3")) { html("buy-msg", '<div class="err">Declined. Last digit 3 is the failure fixture. Location stays locked.</div>'); return; }
-  const base = p.price * qty;
-  const t = tax(f, base);
-  const km = Number(($("buy-km") || {}).value || 0.3);
-  const secret = [...crypto.getRandomValues(new Uint8Array(10))].map((b) => b.toString(16).padStart(2, "0")).join("");
-  const order = { id: "gp" + Date.now().toString(36), productId: p.id, farmId: f.id, qty, base, tax: t.tax, net: t.net, carbon: co2(km), km, status: "PAID", nfcSecret: secret, unlocked: true };
-  p.stock -= qty;
-  S.orders.unshift(order);
-  save();
-  if ($("nfc-order")) $("nfc-order").value = order.id;
-  if ($("nfc-secret")) $("nfc-secret").value = secret;
-  html("buy-msg", '<div class="ok">Paid. Farm location is open.<br><b>' + f.name + "</b><br>" + f.farmer + "<br>" + f.address + "<br>" + f.lat.toFixed(5) + ", " + f.lng.toFixed(5) + "<br>" + f.phone + "<br>Code <code>" + secret + "</code></div>");
-  toast("Location unlocked");
-  paint();
-}
-function useGps() {
-  html("geo-msg", '<div class="note">Asking for location…</div>');
-  if (!navigator.geolocation) { html("geo-msg", '<div class="err">Location unavailable.</div>'); return; }
-  navigator.geolocation.getCurrentPosition((pos) => {
-    S.lastGps = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-    save();
-    paint();
-    scan();
-  }, (err) => {
-    html("geo-msg", '<div class="err">Location needed. Code ' + (err && err.code ? err.code : "?") + ".</div>");
-  }, { enableHighAccuracy: true, timeout: 12000 });
-}
-function simulateNear() { S.lastGps = { lat: FARMS[0].lat, lng: FARMS[0].lng }; save(); paint(); scan(); }
-function scan(point) {
-  const pt = point || origin();
-  const hits = [];
-  S.products.forEach((p) => {
-    const f = farm(p.farmId);
-    if (!f || p.stock <= 0) return;
-    if (S.vegan && !plant(p)) return;
-    const m = hav(pt.lat, pt.lng, f.lat, f.lng);
-    if (m <= FENCE_M) hits.push({ p, f, m });
-  });
-  let sent = 0;
-  hits.forEach((h) => {
-    if (S.fenceSeen[h.p.id]) return;
-    S.fenceSeen[h.p.id] = true;
-    S.notifs.unshift({ t: Date.now(), title: h.p.name + " " + dist(h.m) + " away", body: h.f.name + " · " + Math.round(h.m) + " m · inside the 300 m fence" });
-    sent += 1;
-  });
-  save();
-  const msg = hits.length
-    ? '<div class="ok">' + hits.length + " harvest(s) inside 300 m. " + sent + " new alert(s).</div>"
-    : '<div class="lock">Nothing inside 300 m. Wider radius only changes the list, not the fence.</div>';
-  html("geo-msg", msg);
-  html("alert-msg", msg);
-  renderNotifs();
-  if (sent && "Notification" in window && Notification.permission === "granted") {
-    try { new Notification(S.notifs[0].title, { body: S.notifs[0].body }); } catch (err) { console.error(err); }
+const byId = (id) => listings().find((l) => l.id === id);
+
+function qr(code) {
+  let h = 0; for (const c of code) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const n = 25, cells = [];
+  const finder = (x, y) => { cells.push(`<rect x="${x}" y="${y}" width="7" height="7"/><rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="#fff"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3"/>`); };
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const inF = (x < 8 && y < 8) || (x > 16 && y < 8) || (x < 8 && y > 16);
+    if (inF) continue;
+    h = (h * 1103515245 + 12345) >>> 0;
+    if ((h >>> 16) & 1) cells.push(`<rect x="${x}" y="${y}" width="1" height="1"/>`);
   }
-  if (sent) toast(S.notifs[0].title);
+  finder(0, 0); finder(18, 0); finder(0, 18);
+  return `<svg class="qr" viewBox="0 0 25 25" role="img" aria-label="${esc(t("demoQr"))} ${esc(code)}" shape-rendering="crispEdges"><g fill="#1A2E1C">${cells.join("")}</g></svg>`;
 }
-async function askPush() {
-  if (!("Notification" in window)) { html("alert-msg", '<div class="err">Alerts unavailable.</div>'); return; }
+
+/* ---------- Görünümler ---------- */
+function card(l) {
+  const favOn = S.favs.includes(l.id);
+  return `<article class="hcard">
+    <a class="cardlink" href="#h-${esc(l.id)}">
+      <div class="media"><img src="./img/${esc(l.img)}" alt="" loading="lazy" width="1200" height="750"/><span class="dist">${esc(l.mineFlag ? t("yourGarden") : dist(l.m))}</span></div>
+      <div class="body">
+        <div class="row"><strong>${EMOJI[l.p] || ""} ${esc(t("P_" + l.p))}</strong><span class="price">${esc(t("from", { p: tl(l.price[0]) }))}</span></div>
+        <p class="meta">${esc(l.mineFlag ? t("yourGarden") : l.farm)} · ${esc(t("updated", { m: l.upd }))}</p>
+        <span class="status ${l.st === "az" ? "low" : l.st === "son" ? "last" : ""}"><i aria-hidden="true"></i>${esc(t("st_" + l.st))} · ${esc(t("left", { kg: l.kg }))}</span>
+      </div>
+    </a>
+    <button class="fav" type="button" data-fav="${esc(l.id)}" aria-pressed="${favOn}" aria-label="${esc(t("fav"))}: ${esc(l.farm)}"><svg viewBox="0 0 24 24" fill="${favOn ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></button>
+  </article>`;
+}
+
+let filter = "all";
+function viewNear() {
+  const ls = listings().filter((l) => filter === "all" || l.p === filter).sort((a, b) => a.m - b.m);
+  const inR = ls.filter((l) => l.m <= S.prefs.radius), out = ls.filter((l) => l.m > S.prefs.radius);
+  const top = S.notifs.find((n) => !n.read);
+  const banner = top ? `<a class="banner" href="#h-${esc(top.id)}"><span class="em" aria-hidden="true">${EMOJI[top.p] || "🌱"}</span><span><b>${esc(notifText(top).title)}</b><span>${esc(notifText(top).sub)}</span></span></a>` : "";
+  const chips = ["all"].concat(PRODUCTS).map((p) => `<button class="chip" type="button" data-filter="${p}" aria-pressed="${filter === p}">${p === "all" ? esc(t("all")) : EMOJI[p] + " " + esc(t("P_" + p))}</button>`).join("");
+  return `${banner}<h2>${esc(t("nearTitle"))}</h2><p class="lede">${esc(t("nearLede"))}</p>
+    <div class="chips" role="group" aria-label="${esc(t("products"))}">${chips}</div>
+    ${ls.length ? "" : `<p class="empty">${esc(t("emptyFeed"))}</p>`}
+    ${inR.length ? `<h3>${esc(t("inRadius", { r: dist(S.prefs.radius) }))}</h3><div class="stack">${inR.map(card).join("")}</div>` : ""}
+    ${out.length ? `<h3>${esc(t("further"))}</h3><div class="stack">${out.map(card).join("")}</div>` : ""}
+    <a class="btn ghost mt24" href="#ciftci">🧑‍🌾 ${esc(t("farmerMode"))}</a>
+    ${footer()}`;
+}
+function notifText(n) {
+  const l = byId(n.id) || SEED.find((s) => s.id === n.id) || S.mine.find((s) => s.id === n.id);
+  if (!l) return { title: "", sub: "" };
+  return { title: t("notifTitle", { e: "", d: dist(l.m), p: t("p_" + l.p) }).trim(), sub: t("notifSub", { f: l.farm, kg: l.kg, p: tl(l.price[0]) }) };
+}
+function footer() {
+  return `<p class="foot"><a href="./hakkinda/">${esc(t("about"))}</a><a href="./kendin-topla/">${esc(t("how"))}</a><a href="./pazar-kutusu/">${esc(t("boxInfo"))}</a><a href="./ciftciler-icin/">${esc(t("forFarmers"))}</a><a href="./hakkinda/#yasal">${esc(t("legal"))}</a><br>${esc(t("foot"))}</p>`;
+}
+
+function viewDetail(l) {
+  if (!l) return `<p class="err">${esc(t("soldOut"))}</p>`;
+  const sizes = ["S", "M", "L"].map((s, i) => `<input type="radio" name="size" id="sz${s}" value="${i}" ${i === 1 ? "checked" : ""}><label for="sz${s}">${esc(t("basket" + s))} · <b class="nw">${esc(tl(l.price[i]))}</b><span>${esc(t("basket" + s + "n"))}</span></label>`).join("");
+  const firstOpen = l.slots.findIndex((s) => s[2] > 0);
+  const slots = l.slots.map((s, i) => `<input type="radio" name="slot" id="sl${i}" value="${i}" ${s[2] === 0 ? "disabled" : ""} ${i === firstOpen ? "checked" : ""}><label for="sl${i}">${esc(s[0])}<span>${s[2] ? esc(t("slotLeft", { n: s[2] })) : esc(t("full"))}</span></label>`).join("");
+  const off = firstOpen < 0 || l.kg <= 0;
+  return `<div class="hero"><img src="./img/${esc(l.img)}" alt="" width="1200" height="750"/></div>
+    <div class="row"><h3 class="ptitle">${EMOJI[l.p]} ${esc(t("P_" + l.p))}</h3><span class="price big">${esc(dist(l.m))} ${esc(t("away"))}</span></div>
+    <span class="status ${l.st === "az" ? "low" : l.st === "son" ? "last" : ""}"><i aria-hidden="true"></i>${esc(t("st_" + l.st))} · ${esc(t("left", { kg: l.kg }))} · ${esc(t("updated", { m: l.upd }))}</span>
+    <div class="panel mt16"><div class="farmer"><span class="avatar" aria-hidden="true">${esc(l.who.charAt(0))}</span><div><b>${esc(l.farm)}</b><p class="meta">${esc(t("farmer"))}: ${esc(l.who)}</p></div></div>
+      <span class="badge">🌱 ${esc(t("vegan"))}</span><p class="fine">“${esc(L(l.note))}”</p></div>
+    <form id="buy" novalidate>
+      <fieldset><legend>${esc(t("basket"))}</legend><div class="seg">${sizes}</div></fieldset>
+      <fieldset><legend>${esc(t("slot"))} · ${esc(t("today"))}</legend><div class="seg">${slots}</div></fieldset>
+      <p class="ok">✅ ${esc(t("guarantee"))}</p><p class="note">🔒 ${esc(t("escrow"))}</p>
+      ${S.credit ? `<p class="fine">${esc(t("walletCredit", { c: tl(S.credit) }))}</p>` : ""}
+      <label class="check"><input type="checkbox" id="consent" ${off ? "disabled" : ""}><span>${esc(t("consent"))} <a href="./hakkinda/#yasal">${esc(t("legalLink"))}</a></span></label>
+      <button class="btn" id="paybtn" type="submit" disabled>${esc(off ? t("soldOut") : t("pay", { p: tl(l.price[1]) }))}</button>
+      <p class="fine">${esc(t("payNote"))}</p>
+    </form>`;
+}
+
+function viewTicket(k) {
+  if (!k) return `<p class="empty">${esc(t("noTickets"))}</p>`;
+  const l = SEED.concat(S.mine).find((x) => x.id === k.id) || {};
+  const ap = `https://maps.apple.com/?daddr=${l.lat},${l.lng}`, gm = `https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}`;
+  const stCls = k.status === "active" ? "ok" : k.status === "used" ? "note" : "warn";
+  return `<div class="ticket">
+      <p class="fine mt0">${esc(t("ticket"))} · ${esc(t(k.status))}</p>
+      ${qr(k.code)}<code>${esc(k.code)}</code><p class="fine">${esc(t("showGate"))}</p>
+      <div class="tline"><span>${EMOJI[l.p] || ""} ${esc(t("P_" + l.p))}</span><b>${esc(t("basket" + "SML"[k.size]))}</b></div>
+      <div class="tline"><span>${esc(t("slot"))}</span><b>${esc(t("today"))} ${esc(k.slot)}</b></div>
+      <div class="tline"><span>${esc(l.farm || "")}</span><b>${esc(tl(k.paid))}</b></div>
+      <div class="tline"><span>${esc(t("gate"))}</span><b>${esc(L(l.gate) || "")}</b></div>
+    </div>
+    <h3>${esc(t("exact"))} · ${esc(t("directions"))}</h3>
+    <div class="split"><a class="btn dark" href="${ap}" target="_blank" rel="noopener">${esc(t("apple"))}</a><a class="btn ghost" href="${gm}" target="_blank" rel="noopener">${esc(t("google"))}</a></div>
+    <p class="${stCls}">${esc(k.status === "active" ? t("escrow") : k.status === "used" ? t("scanned") : t("refundedMsg", { p: tl(k.paid) }))}</p>
+    ${k.status === "active" ? `<button class="btn" type="button" data-scan="${esc(k.code)}">${esc(t("scan"))}</button>
+      <button class="btn ghost" type="button" data-share="${esc(k.code)}">${esc(t("share"))}</button>
+      <button class="btn danger" type="button" data-refund="${esc(k.code)}">${esc(t("refund"))}</button>` : ""}`;
+}
+
+function viewTickets() {
+  const act = S.tickets.filter((k) => k.status === "active"), past = S.tickets.filter((k) => k.status !== "active");
+  const row = (k) => { const l = SEED.concat(S.mine).find((x) => x.id === k.id) || {}; return `<a class="panel cardlink" href="#bilet-${esc(k.code)}"><div class="row"><b>${EMOJI[l.p] || ""} ${esc(t("P_" + l.p))} · ${esc(l.farm || "")}</b><span class="badge m0">${esc(t(k.status))}</span></div><p class="meta">${esc(t("today"))} ${esc(k.slot)} · ${esc(k.code)} · ${esc(tl(k.paid))}</p></a>`; };
+  return `<h2>${esc(t("tickets"))}</h2>${S.credit ? `<p class="ok">${esc(t("walletCredit", { c: tl(S.credit) }))}</p>` : ""}
+    ${S.tickets.length ? "" : `<p class="empty">${esc(t("noTickets"))}</p><a class="btn" href="#yakin">${esc(t("goNear"))}</a>`}
+    ${act.length ? `<h3>${esc(t("active"))}</h3><div class="stack">${act.map(row).join("")}</div>` : ""}
+    ${past.length ? `<h3>${esc(t("past"))}</h3><div class="stack">${past.map(row).join("")}</div>` : ""}${footer()}`;
+}
+
+function nextTimes(now) {
+  const d = new Date(now), day = d.getDay();
+  const fri = new Date(d); fri.setDate(d.getDate() + ((5 - day + 7) % 7)); fri.setHours(21, 0, 0, 0);
+  const sun = new Date(d); sun.setDate(d.getDate() + ((7 - day) % 7)); sun.setHours(12, 0, 0, 0);
+  if (sun < d) sun.setDate(sun.getDate() + 7);
+  let locked = false;
+  if (fri < d || (day === 6) || (day === 0 && d < sun)) { locked = true; }
+  const cut = new Date(fri); if (cut < d) cut.setDate(cut.getDate() + 7);
+  return { cut, sun, locked };
+}
+function left(ms) { const m = Math.max(0, Math.floor(ms / 60000)); const d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60; return (d ? d + " " + t("days") + " " : "") + h + " " + t("hours") + " " + mm + " " + t("mins"); }
+let boxDraft = { farm: "golbasi", size: 1, plan: "weekly" }, cancelAsk = false;
+function viewBox() {
+  const name = (k) => (ITEM[k] || [k, k])[S.lang === "tr" ? 0 : 1];
+  if (!S.sub) {
+    const f = FARMS.find((x) => x.id === boxDraft.farm);
+    const farms = FARMS.map((x) => `<input type="radio" name="bfarm" id="bf-${x.id}" value="${x.id}" ${x.id === boxDraft.farm ? "checked" : ""}><label for="bf-${x.id}">${esc(x.name)}<span>${esc(x.who)} · ${esc(dist(Math.round(x.km * 1000)))}</span></label>`).join("");
+    const sizes = ["S", "M", "L"].map((s, i) => `<input type="radio" name="bsize" id="bs${s}" value="${i}" ${i === boxDraft.size ? "checked" : ""}><label for="bs${s}">${esc(t("size" + s))} · <b class="nw">${esc(tl(BOXP[i]))}</b><span>${esc(t("size" + s + "n"))}</span></label>`).join("");
+    const plans = [["weekly", "weeklyN"], ["flex", "flexN"]].map(([p, n]) => `<input type="radio" name="bplan" id="bp-${p}" value="${p}" ${p === boxDraft.plan ? "checked" : ""}><label for="bp-${p}">${esc(t(p))}<span>${esc(t(n))}</span></label>`).join("");
+    const items = f.items.slice(0, 3 + boxDraft.size * 1 + 1);
+    return `<div class="hero"><img src="./img/${esc(f.img)}" alt="" width="1200" height="750"/></div><h2>${esc(t("boxTitle"))}</h2><p class="lede">${esc(t("boxLede"))}</p>
+      <form id="boxform" novalidate>
+        <fieldset><legend>${esc(t("pickFarm"))}</legend><div class="seg">${farms}</div></fieldset>
+        <fieldset><legend>${esc(t("size"))}</legend><div class="seg">${sizes}</div></fieldset>
+        <fieldset><legend>${esc(t("plan"))}</legend><div class="seg">${plans}</div></fieldset>
+        <h3>${esc(t("defaultBox"))}</h3><div class="panel">${items.map((k) => `<div class="boxitem"><span>${esc(name(k))}</span></div>`).join("")}</div>
+        <p class="note">📅 ${esc(t("cutoffAt"))} · ${esc(t("delWindow", { d: nextTimes(Date.now()).sun.toLocaleDateString(S.lang === "tr" ? "tr-TR" : "en-GB", { day: "numeric", month: "long" }) }))}</p>
+        <label class="check"><input type="checkbox" id="bconsent"><span>${esc(t("boxConsent"))} <a href="./hakkinda/#yasal">${esc(t("legalLink"))}</a></span></label>
+        <button class="btn" id="bstart" type="submit" disabled>${esc(boxDraft.plan === "weekly" ? t("subscribe", { p: tl(BOXP[boxDraft.size]) }) : t("order", { p: tl(BOXP[boxDraft.size]) }))}</button>
+        <p class="fine">${esc(t("payNote"))}</p>
+      </form>${footer()}`;
+  }
+  const sub = S.sub, f = FARMS.find((x) => x.id === sub.farm), nt = nextTimes(Date.now());
+  const date = nt.sun.toLocaleDateString(S.lang === "tr" ? "tr-TR" : "en-GB", { day: "numeric", month: "long" });
+  const state = sub.cancelled ? `<p class="warn">${esc(t("cancelled"))}</p>` : sub.paused ? `<p class="warn">${esc(t("paused"))}</p>` : sub.skip ? `<p class="warn">${esc(t("skipped"))}</p>` : "";
+  const editable = !nt.locked && !sub.cancelled && !sub.paused && !sub.skip;
+  return `<h2>${esc(t("boxTitle"))}</h2>
+    <div class="panel"><div class="farmer"><span class="avatar" aria-hidden="true">${esc(f.who.charAt(0))}</span><div><b>${esc(f.name)}</b><p class="meta">${esc(t("size" + "SML"[sub.size]))} · ${esc(tl(BOXP[sub.size]))} · ${esc(t(sub.plan))}</p></div></div></div>
+    ${state}
+    ${sub.cancelled ? `<button class="btn" type="button" id="bnew">${esc(t("subscribe", { p: tl(BOXP[sub.size]) }))}</button>` : `
+    <h3>${esc(t("nextDelivery"))}</h3><p class="mt0"><b>${esc(t("delWindow", { d: date }))}</b></p>
+    <p class="${nt.locked ? "warn" : "note"}">${nt.locked ? esc(t("locked")) : `${esc(t("cutoff"))}: <span class="count" id="countdown">${esc(left(nt.cut - Date.now()))}</span> · ${esc(t("cutoffAt"))}`}</p>
+    <h3>${esc(t("defaultBox"))}</h3><div class="panel">${sub.items.map((k, i) => `<div class="boxitem"><span>${esc(name(k))}</span>${editable ? `<button class="textlink" type="button" data-swap="${i}" aria-label="${esc(t("swap"))}: ${esc(name(k))}">${esc(t("swap"))}</button>` : ""}</div>`).join("")}</div>
+    <button class="btn ${sub.skip ? "" : "ghost"}" type="button" id="bskip">${esc(sub.skip ? t("unskip") : t("skip"))}</button>
+    <div class="split"><button class="btn ghost" type="button" id="bpause">${esc(sub.paused ? t("resume") : t("pause"))}</button>
+    ${cancelAsk ? `<button class="btn danger" type="button" id="bcancel2">${esc(t("cancelSure"))}</button>` : `<button class="btn danger" type="button" id="bcancel">${esc(t("cancel"))}</button>`}</div>
+    ${cancelAsk ? `<button class="btn ghost" type="button" id="bkeep">${esc(t("keep"))}</button>` : ""}`}${footer()}`;
+}
+
+function viewProfile() {
+  const chips = PRODUCTS.map((p) => `<button class="chip" type="button" data-pref="${p}" aria-pressed="${S.prefs.products.includes(p)}">${EMOJI[p]} ${esc(t("P_" + p))}</button>`).join("");
+  const modes = [["instant", "instantN"], ["digest", "digestN"]].map(([m, n]) => `<input type="radio" name="pmode" id="pm-${m}" value="${m}" ${S.prefs.mode === m ? "checked" : ""}><label for="pm-${m}">${esc(t(m))}<span>${esc(t(n))}</span></label>`).join("");
+  const langs = [["tr", "Türkçe"], ["en", "English"]].map(([c, n]) => `<input type="radio" name="plang" id="pl-${c}" value="${c}" ${S.lang === c ? "checked" : ""}><label for="pl-${c}">${n}</label>`).join("");
+  return `<h2>${esc(t("profile"))}</h2><div class="panel"><div class="farmer"><span class="avatar" aria-hidden="true">M</span><div><b>${esc(t("guest"))}</b><p class="meta">${esc(S.district || t("loc"))}</p></div></div></div>
+    <fieldset><legend>${esc(t("lang"))}</legend><div class="seg">${langs}</div></fieldset>
+    <h3>${esc(t("notifs"))}</h3>
+    <p class="fine mt0">${esc(t("products"))}</p><div class="chips wrap" role="group" aria-label="${esc(t("products"))}">${chips}</div>
+    <label class="l" for="rad">${esc(t("radius"))}: <span id="radv">${esc(dist(S.prefs.radius))}</span></label>
+    <input type="range" id="rad" min="250" max="5000" step="250" value="${S.prefs.radius}" aria-valuetext="${esc(dist(S.prefs.radius))}">
+    <fieldset><legend>${esc(t("delivery"))}</legend><div class="seg">${modes}</div></fieldset>
+    <label class="switch"><span>${esc(t("quiet"))}</span><input type="checkbox" id="quiet" ${S.prefs.quiet ? "checked" : ""}></label>
+    <button class="btn dark" type="button" id="push">${esc(t("enablePush"))}</button><p id="pushmsg" role="status"></p>
+    <a class="btn mt24" href="#ciftci">🧑‍🌾 ${esc(t("farmerMode"))}</a>
+    <button class="btn ghost" type="button" id="reset">${esc(t("reset"))}</button>${footer()}`;
+}
+
+let fDraft = { p: "", r: 1000, kg: 10, cap: 6, price: [80, 140, 240], slots: [1, 2], note: "" };
+const SLOTS = ["08:00–09:00", "10:00–11:00", "12:00–13:00", "16:00–17:00", "18:00–19:00"];
+const reachN = (r) => Math.max(3, Math.round(Math.PI * (r / 1000) ** 2 * 76));
+function radiusSvg(r) {
+  const R = 20 + (r / 3000) * 100;
+  const dots = []; let h = 7;
+  for (let i = 0; i < 60; i++) { h = (h * 9301 + 49297) % 233280; const a = (h / 233280) * Math.PI * 2; h = (h * 9301 + 49297) % 233280; const d = Math.sqrt(h / 233280) * 128; const x = 140 + Math.cos(a) * d, y = 140 + Math.sin(a) * d; dots.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="${d <= R ? "#C46A2B" : "#B9C4B5"}"/>`); }
+  return `<svg class="radius" viewBox="0 0 280 280" aria-hidden="true"><rect width="280" height="280" rx="20" fill="#EAF3E4"/><circle cx="140" cy="140" r="${R.toFixed(1)}" fill="rgba(47,107,79,.14)" stroke="#2F6B4F" stroke-width="2" stroke-dasharray="6 5"/>${dots.join("")}<circle cx="140" cy="140" r="9" fill="#1A2E1C"/><path d="M140 129c3 2 4.5 4.6 4 7.4-2-.6-3.4-2-4-3.8-.6 1.8-2 3.2-4 3.8-.5-2.8 1-5.4 4-7.4z" fill="#C5E1A5"/></svg>`;
+}
+function viewFarmer() {
+  const chips = PRODUCTS.map((p) => `<button class="chip" type="button" data-fp="${p}" aria-pressed="${fDraft.p === p}">${EMOJI[p]} ${esc(t("P_" + p))}</button>`).join("");
+  const slots = SLOTS.map((s, i) => `<button class="chip" type="button" data-fs="${i}" aria-pressed="${fDraft.slots.includes(i)}">${s}</button>`).join("");
+  const mine = S.mine.filter((m) => !m.closed);
+  return `<p class="lede">${esc(t("fLede"))}</p>
+    <h3>${esc(t("fStep1"))}</h3><div class="chips wrap" role="group" aria-label="${esc(t("fStep1"))}">${chips}</div>
+    <h3>${esc(t("fStep2"))}</h3><div id="radbox">${radiusSvg(fDraft.r)}</div>
+    <p class="reach" id="reach">${esc(t("reach", { n: reachN(fDraft.r) }))}</p><p class="fine center">${esc(t("reachNote"))}</p>
+    <label class="l" for="frad">${esc(t("radius"))}: <span id="fradv">${esc(dist(fDraft.r))}</span></label>
+    <input type="range" id="frad" min="250" max="3000" step="250" value="${fDraft.r}" aria-valuetext="${esc(dist(fDraft.r))}">
+    <h3>${esc(t("fStep3"))}</h3>
+    <div class="split"><div><label class="l" for="fkg">${esc(t("kg"))}</label><input type="number" id="fkg" inputmode="numeric" min="1" value="${fDraft.kg}"></div>
+    <div><label class="l" for="fcap">${esc(t("cap"))}</label><input type="number" id="fcap" inputmode="numeric" min="1" value="${fDraft.cap}"></div></div>
+    <fieldset><legend>${esc(t("prices"))}</legend><div class="split three">${["S", "M", "L"].map((s, i) => `<div><label class="l mt0" for="fpr${i}">${esc(t("basket" + s))}</label><input type="number" id="fpr${i}" inputmode="numeric" min="1" value="${fDraft.price[i]}"></div>`).join("")}</div></fieldset>
+    <p class="fine">${esc(t("slots"))}</p><div class="chips wrap" role="group" aria-label="${esc(t("slots"))}">${slots}</div>
+    <label class="l" for="fnote">${esc(t("note"))}</label><input type="text" id="fnote" placeholder="${esc(t("notePh"))}" value="${esc(fDraft.note)}">
+    <p id="fmsg" role="status"></p>
+    <button class="btn" type="button" id="fpub">${esc(t("publish"))}</button>
+    ${mine.length ? `<h3>${esc(t("myListings"))}</h3><div class="stack">${mine.map((m) => `<div class="panel"><div class="row"><b>${EMOJI[m.p]} ${esc(t("P_" + m.p))} · ${esc(dist(m.r))}</b><span class="price">${esc(tl(m.price[0]))}+</span></div><button class="btn ghost" type="button" data-close="${esc(m.id)}">${esc(t("markDone"))}</button></div>`).join("")}</div>` : ""}`;
+}
+
+function viewNotifs() {
+  if (!S.notifs.length) return `<p class="empty">${esc(t("noNotifs"))}</p>`;
+  return `<div class="stack">${S.notifs.map((n) => { const x = notifText(n); return `<a class="panel cardlink" href="#h-${esc(n.id)}"><b>${EMOJI[n.p] || ""} ${esc(x.title)}</b><p class="meta">${esc(x.sub)}</p></a>`; }).join("")}</div>`;
+}
+function viewLoc() {
+  return `<p class="lede">${esc(t("locLede"))}</p><button class="btn" type="button" id="gps">${esc(t("useGps"))}</button><p id="gpsmsg" role="status"></p>
+    <label class="l" for="dist">${esc(t("district"))}</label><input type="text" id="dist" autocomplete="address-level2" value="${esc(S.district)}" placeholder="Çankaya, Ankara">
+    <button class="btn ghost" type="button" id="distsave">${esc(t("save"))}</button>`;
+}
+
+/* ---------- Yönlendirme ---------- */
+let lastTab = "yakin", timer = null, opener = null, openerSel = null;
+function render() {
+  const h = (location.hash || "#yakin").slice(1);
+  document.documentElement.lang = S.lang;
+  document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = t(el.dataset.t); });
+  $("lang").textContent = S.lang === "tr" ? "EN" : "TR";
+  $("lang").setAttribute("aria-label", S.lang === "tr" ? "Switch to English" : "Türkçeye geç"); $("lang").setAttribute("lang", S.lang === "tr" ? "en" : "tr");
+  $("loc-text").textContent = S.district || t("loc"); $("loc-btn").textContent = t("locBtn");
+  $("demo").hidden = S.demoHidden; $("demo-text").textContent = t("demo");
+  const unread = S.notifs.filter((n) => !n.read).length;
+  $("bell-dot").hidden = !unread; $("bell-dot").textContent = unread;
+  const act = S.tickets.filter((k) => k.status === "active").length;
+  $("tix-dot").hidden = !act; $("tix-dot").textContent = act;
+  clearInterval(timer);
+
+  const bg = [document.querySelector(".skip"), document.querySelector(".top"), $("main"), document.querySelector(".tabbar")];
+  const sheet = (title, html) => {
+    if ($("sheet").hidden && document.activeElement && document.activeElement !== document.body) { opener = document.activeElement; openerSel = opener.id ? "#" + opener.id : opener.getAttribute("href") ? `[href="${opener.getAttribute("href")}"]` : null; }
+    bg.forEach((el) => el.setAttribute("inert", "")); $("sheet-title").textContent = title; $("sheet-body").innerHTML = html; $("sheet").hidden = false; $("sheet-body").scrollTop = 0; $("sheet-back").focus();
+  };
+  if (h.startsWith("h-")) { const l = byId(h.slice(2)); sheet(l ? l.farm : t("soldOut"), viewDetail(l)); bindDetail(l); markRead(h.slice(2)); return; }
+  if (h.startsWith("bilet-")) { const k = S.tickets.find((x) => x.code === h.slice(6)); sheet(t("ticket"), viewTicket(k)); return; }
+  if (h === "ciftci") { sheet(t("fTitle"), viewFarmer()); bindFarmer(); return; }
+  if (h === "bildirimler") { sheet(t("notifList"), viewNotifs()); S.notifs.forEach((n) => (n.read = true)); save(); $("bell-dot").hidden = true; return; }
+  if (h === "konum") { sheet(t("locTitle"), viewLoc()); bindLoc(); return; }
+  const wasOpen = !$("sheet").hidden;
+  $("sheet").hidden = true; bg.forEach((el) => el.removeAttribute("inert"));
+  const tab = ["yakin", "kutu", "biletler", "profil"].includes(h) ? h : "yakin";
+  lastTab = tab;
+  document.querySelectorAll(".tabbar a").forEach((a) => a.toggleAttribute("aria-current", a.dataset.tab === tab) || (a.dataset.tab === tab && a.setAttribute("aria-current", "page")));
+  document.querySelectorAll(".tabbar a").forEach((a) => { if (a.dataset.tab === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  const main = $("main");
+  main.innerHTML = tab === "yakin" ? viewNear() : tab === "kutu" ? viewBox() : tab === "biletler" ? viewTickets() : viewProfile();
+  if (tab === "kutu") bindBox();
+  if (tab === "profil") bindProfile();
+  if (wasOpen) { const back = opener && document.body.contains(opener) ? opener : (openerSel && document.querySelector(openerSel)); (back || $("main")).focus(); opener = null; }
+  document.title = (tab === "yakin" ? "GreenPick — " + t("nearTitle") : "GreenPick — " + t({ kutu: "boxTitle", biletler: "tickets", profil: "profile" }[tab]));
+}
+function markRead(id) { let ch = false; S.notifs.forEach((n) => { if (n.id === id && !n.read) { n.read = true; ch = true; } }); if (ch) save(); }
+function go(hash) { if (location.hash === hash) render(); else location.hash = hash; }
+
+/* ---------- Etkileşimler ---------- */
+function bindDetail(l) {
+  if (!l) return;
+  const f = $("buy"), btn = $("paybtn"), c = $("consent");
+  const price = () => l.price[+f.querySelector("[name=size]:checked").value];
+  const upd = () => { const p = price(); const use = Math.min(S.credit, p); btn.textContent = t("pay", { p: tl(p - use) }) + (use ? " (" + t("credit", { c: tl(use) }) + ")" : ""); btn.disabled = !c.checked || !f.querySelector("[name=slot]:checked"); };
+  f.addEventListener("change", upd); upd();
+  f.addEventListener("submit", (e) => {
+    e.preventDefault(); if (btn.disabled) return;
+    const size = +f.querySelector("[name=size]:checked").value, si = +f.querySelector("[name=slot]:checked").value;
+    const p = price(), use = Math.min(S.credit, p); S.credit -= use;
+    const code = "GP-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+    S.tickets.unshift({ code, id: l.id, size, slot: l.slots[si][0], paid: p - use, status: "active" });
+    const sold = S.sold[l.id] || (S.sold[l.id] = { kg: 0, slots: {} });
+    sold.kg += [1, 2, 4][size]; sold.slots[si] = (sold.slots[si] || 0) + 1;
+    save(); go("#bilet-" + code);
+  });
+}
+function bindBox() {
+  const f = $("boxform");
+  if (f) {
+    const btn = $("bstart");
+    f.addEventListener("change", (e) => {
+      if (e.target.name === "bfarm") boxDraft.farm = e.target.value;
+      if (e.target.name === "bsize") boxDraft.size = +e.target.value;
+      if (e.target.name === "bplan") boxDraft.plan = e.target.value;
+      if (e.target.id === "bconsent") { btn.disabled = !e.target.checked; return; }
+      const keep = $("bconsent").checked; render(); $("bconsent").checked = keep; $("bstart").disabled = !keep;
+      const el = document.querySelector(`[name=${e.target.name}]:checked`); if (el) el.focus();
+    });
+    f.addEventListener("submit", (e) => { e.preventDefault(); if (btn.disabled) return; const fm = FARMS.find((x) => x.id === boxDraft.farm); S.sub = { farm: fm.id, size: boxDraft.size, plan: boxDraft.plan, items: fm.items.slice(0, 4 + boxDraft.size), skip: false, paused: false, cancelled: false }; save(); render(); live(t("boxTitle")); });
+    return;
+  }
+  const s = S.sub;
+  const cd = $("countdown");
+  if (cd) timer = setInterval(() => { cd.textContent = left(nextTimes(Date.now()).cut - Date.now()); }, 30000);
+  document.querySelectorAll("[data-swap]").forEach((b) => b.addEventListener("click", () => {
+    const i = +b.dataset.swap, cur = s.items[i]; const opts = ALT.filter((a) => !s.items.includes(a));
+    if (!opts.length) return; s.items[i] = opts[0]; save(); render();
+    const name = (k) => (ITEM[k] || [k, k])[S.lang === "tr" ? 0 : 1]; live(t("swapped", { a: name(cur), b: name(opts[0]) }));
+    const nb = document.querySelector(`[data-swap="${i}"]`); if (nb) nb.focus();
+  }));
+  const on = (id, fn) => { const el = $(id); if (el) el.addEventListener("click", () => { fn(); save(); render(); const again = $(id) || $("bskip"); if (again) again.focus(); }); };
+  on("bskip", () => { s.skip = !s.skip; live(s.skip ? t("skipped") : t("unskip")); });
+  on("bpause", () => { s.paused = !s.paused; });
+  on("bcancel", () => { cancelAsk = true; });
+  on("bkeep", () => { cancelAsk = false; });
+  on("bcancel2", () => { cancelAsk = false; s.cancelled = true; live(t("cancelled")); });
+  on("bnew", () => { s.cancelled = false; s.paused = false; s.skip = false; });
+}
+function bindProfile() {
+  $("rad").addEventListener("input", (e) => { S.prefs.radius = +e.target.value; $("radv").textContent = dist(S.prefs.radius); e.target.setAttribute("aria-valuetext", dist(S.prefs.radius)); save(); });
+  document.querySelectorAll("[name=pmode]").forEach((r) => r.addEventListener("change", () => { S.prefs.mode = r.value; save(); }));
+  document.querySelectorAll("[name=plang]").forEach((r) => r.addEventListener("change", () => { S.lang = r.value; save(); render(); const el = $("pl-" + S.lang); if (el) el.focus(); }));
+  $("quiet").addEventListener("change", (e) => { S.prefs.quiet = e.target.checked; save(); });
+  $("push").addEventListener("click", askPush);
+  $("reset").addEventListener("click", () => { const lang = S.lang; S = fresh(); S.lang = lang; save(); render(); live(t("resetDone")); setTimeout(seedNotif, 800); });
+}
+function askPush() {
+  const msg = $("pushmsg"); const show = (k, cls) => { if (msg) { msg.textContent = t(k); msg.className = cls; } };
   try {
-    const perm = await Notification.requestPermission();
-    html("alert-msg", '<div class="ok">Permission: ' + perm + "</div>");
-    if (perm === "granted") scan();
-  } catch (err) {
-    html("alert-msg", '<div class="err">Could not ask for alerts.</div>');
-    console.error(err);
+    if (!("Notification" in window)) return show("pushNA", "warn");
+    Notification.requestPermission().then((p) => {
+      if (p !== "granted") return show("pushNo", "warn");
+      show("pushOk", "ok");
+      const l = SEED[0], title = "GreenPick", body = t("notifTitle", { e: EMOJI[l.p], d: dist(l.m), p: t("p_" + l.p) });
+      if (navigator.serviceWorker && navigator.serviceWorker.ready) navigator.serviceWorker.ready.then((r) => r.showNotification(title, { body, icon: "./icon-180.png", data: { url: "./#h-" + l.id } })).catch(() => { try { new Notification(title, { body }); } catch (e) {} });
+      else new Notification(title, { body });
+    }).catch(() => show("pushNA", "warn"));
+  } catch (e) { show("pushNA", "warn"); }
+}
+function bindFarmer() {
+  const body = $("sheet-body");
+  body.querySelectorAll("[data-fp]").forEach((b) => b.addEventListener("click", () => {
+    fDraft.p = b.dataset.fp; const preset = SEED.find((s) => s.p === fDraft.p); if (preset) fDraft.price = preset.price.slice();
+    body.querySelectorAll("[data-fp]").forEach((x) => x.setAttribute("aria-pressed", x === b)); [0, 1, 2].forEach((i) => { $("fpr" + i).value = fDraft.price[i]; });
+  }));
+  body.querySelectorAll("[data-fs]").forEach((b) => b.addEventListener("click", () => {
+    const i = +b.dataset.fs; fDraft.slots = fDraft.slots.includes(i) ? fDraft.slots.filter((x) => x !== i) : fDraft.slots.concat(i).sort(); b.setAttribute("aria-pressed", fDraft.slots.includes(i));
+  }));
+  $("frad").addEventListener("input", (e) => { fDraft.r = +e.target.value; $("fradv").textContent = dist(fDraft.r); e.target.setAttribute("aria-valuetext", dist(fDraft.r)); $("radbox").innerHTML = radiusSvg(fDraft.r); $("reach").textContent = t("reach", { n: reachN(fDraft.r) }); });
+  ["fkg", "fcap"].forEach((id) => $(id).addEventListener("input", (e) => { fDraft[id.slice(1)] = Math.max(1, +e.target.value || 1); }));
+  [0, 1, 2].forEach((i) => $("fpr" + i).addEventListener("input", (e) => { fDraft.price[i] = Math.max(1, +e.target.value || 1); }));
+  $("fnote").addEventListener("input", (e) => { fDraft.note = e.target.value.slice(0, 140); });
+  $("fpub").addEventListener("click", () => {
+    const msg = $("fmsg");
+    if (!fDraft.p) { msg.className = "err"; msg.textContent = t("pickProduct"); body.querySelector("[data-fp]").focus(); return; }
+    const id = "benim-" + Date.now().toString(36);
+    const sl = (fDraft.slots.length ? fDraft.slots : [1]).map((i) => [SLOTS[i], fDraft.cap, fDraft.cap]);
+    S.mine.unshift({ id, p: fDraft.p, farm: t("yourGarden"), who: t("guest"), mineFlag: true, m: 0, r: fDraft.r, st: "bol", kg: fDraft.kg, upd: 0, img: IMG[fDraft.p], price: fDraft.price.slice(), lat: 39.9001, lng: 32.8550, gate: { tr: S.district || "Bahçe kapısı", en: S.district || "Garden gate" }, note: { tr: fDraft.note || "Hoş geldiniz!", en: fDraft.note || "Welcome!" }, slots: sl });
+    save(); const n = reachN(fDraft.r); fDraft = { p: "", r: 1000, kg: 10, cap: 6, price: [80, 140, 240], slots: [1, 2], note: "" };
+    render(); const m2 = $("fmsg"); m2.className = "ok"; m2.textContent = t("published", { n }); m2.scrollIntoView({ block: "center" });
+  });
+  body.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => {
+    const m = S.mine.find((x) => x.id === b.dataset.close); if (m) m.closed = true;
+    S.tickets.forEach((k) => { if (k.id === b.dataset.close && k.status === "active") { k.status = "refunded"; S.credit += 25; } });
+    save(); render(); const m2 = $("fmsg"); m2.className = "ok"; m2.textContent = t("doneMsg");
+  }));
+}
+function bindLoc() {
+  $("gps").addEventListener("click", () => {
+    const m = $("gpsmsg");
+    try { navigator.geolocation.getCurrentPosition(() => { m.className = "ok"; m.textContent = t("gpsOk"); }, () => { m.className = "warn"; m.textContent = t("gpsNo"); }, { timeout: 8000 }); }
+    catch (e) { m.className = "warn"; m.textContent = t("gpsNo"); }
+  });
+  $("distsave").addEventListener("click", () => { S.district = $("dist").value.trim().slice(0, 60); save(); go("#" + lastTab); });
+}
+
+document.addEventListener("click", (e) => {
+  const fav = e.target.closest("[data-fav]");
+  if (fav) { e.preventDefault(); const id = fav.dataset.fav; S.favs = S.favs.includes(id) ? S.favs.filter((x) => x !== id) : S.favs.concat(id); save(); fav.setAttribute("aria-pressed", S.favs.includes(id)); fav.querySelector("svg").setAttribute("fill", S.favs.includes(id) ? "currentColor" : "none"); return; }
+  const fl = e.target.closest("[data-filter]");
+  if (fl) { filter = fl.dataset.filter; render(); const nb = document.querySelector(`[data-filter="${filter}"]`); if (nb) nb.focus(); return; }
+  const pr = e.target.closest("[data-pref]");
+  if (pr) { const p = pr.dataset.pref; S.prefs.products = S.prefs.products.includes(p) ? S.prefs.products.filter((x) => x !== p) : S.prefs.products.concat(p); save(); pr.setAttribute("aria-pressed", S.prefs.products.includes(p)); return; }
+  const sc = e.target.closest("[data-scan]");
+  if (sc) { const k = S.tickets.find((x) => x.code === sc.dataset.scan); k.status = "used"; save(); render(); live(t("scanned")); return; }
+  const rf = e.target.closest("[data-refund]");
+  if (rf) { const k = S.tickets.find((x) => x.code === rf.dataset.refund); k.status = "refunded"; S.credit += k.paid + 25; save(); render(); live(t("refundedMsg", { p: tl(k.paid) })); return; }
+  const sh = e.target.closest("[data-share]");
+  if (sh) {
+    const k = S.tickets.find((x) => x.code === sh.dataset.share), l = SEED.concat(S.mine).find((x) => x.id === k.id);
+    const text = `GreenPick ${t("ticket")} ${k.code} · ${l.farm} · ${t("today")} ${k.slot} · https://maps.apple.com/?daddr=${l.lat},${l.lng}`;
+    const done = () => live(t("shared"));
+    try { if (navigator.share) { navigator.share({ title: "GreenPick", text }).catch(() => {}); } else navigator.clipboard.writeText(text).then(done, done); } catch (err) { done(); }
   }
-}
-function publish() {
-  const name = (($("h-name") || {}).value || "").trim();
-  const price = Number(($("h-price") || {}).value);
-  const stock = Number(($("h-stock") || {}).value);
-  if (name.length < 2 || !(price > 0) || !(stock >= 0)) { html("h-msg", '<div class="err">Product, price and kilos are required.</div>'); return; }
-  const cat = ($("h-cat") || {}).value || "Fruit";
-  S.products.unshift({ id: "u" + Date.now().toString(36), farmId: "valley", name, desc: ($("h-desc") || {}).value || "Today", price, stock, cat, eu: ($("h-eu") || {}).value || "none", harvested: ($("h-when") || {}).value || "Today", vegan: PLANT.indexOf(cat) !== -1, photo: S.harvestPhoto || "" });
-  save();
-  html("h-msg", '<div class="ok">Published. Buyers inside 300 m can be alerted.</div>');
-  toast("Harvest published");
-  paint();
-}
-function onPhoto(input) {
-  const file = input && input.files && input.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    S.harvestPhoto = reader.result;
-    save();
-    const preview = $("h-preview");
-    if (preview) { preview.src = reader.result; preview.classList.remove("hidden"); }
-  };
-  reader.readAsDataURL(file);
-}
-async function nfcTap() {
-  const id = (($("nfc-order") || {}).value || "").trim();
-  const secret = (($("nfc-secret") || {}).value || "").trim();
-  const order = S.orders.find((x) => x.id === id);
-  if (!order) { html("nfc-msg", '<div class="err">Order not found.</div>'); return; }
-  if (order.nfcSecret !== secret) { html("nfc-msg", '<div class="err">Code does not match.</div>'); return; }
-  order.status = "COMPLETED";
-  order.nfcMac = (await sha(secret + "." + id)).slice(0, 16);
-  save();
-  html("nfc-msg", '<div class="ok">Handover complete.</div>');
-  toast("Handover verified");
-  renderOrders();
-}
-function fillNfc(id) {
-  const order = S.orders.find((x) => x.id === id);
-  if (!order) return;
-  if ($("nfc-order")) $("nfc-order").value = order.id;
-  if ($("nfc-secret")) $("nfc-secret").value = order.nfcSecret;
-  show("screen-profile");
-  html("nfc-msg", '<div class="ok">Code pasted.</div>');
-}
-function onAct(act, el) {
-  if (act === "role") setRole(el.getAttribute("data-role"));
-  else if (act === "buy") openBuy(el.getAttribute("data-id"));
-  else if (act === "pay") payNow();
-  else if (act === "gps") useGps();
-  else if (act === "near") simulateNear();
-  else if (act === "push") askPush();
-  else if (act === "publish") publish();
-  else if (act === "nfc") nfcTap();
-  else if (act === "nfc-fill") fillNfc(el.getAttribute("data-id"));
-  else if (act === "reset") { try { localStorage.removeItem(KEY); } catch (err) { console.error(err); } S = blank(); paint(); show("screen-home"); toast("Demo reset"); }
-  else if (act === "go") show(el.getAttribute("data-go"));
-  else if (act === "vegan") { S.vegan = !S.vegan; save(); paint(); toast(S.vegan ? "Plant-based on" : "All food"); }
-  else if (act === "simple") { S.simple = !S.simple; save(); paint(); }
-  else if (act === "cat") { S.cat = el.getAttribute("data-cat") || "All"; save(); paint(); }
-  else if (act === "fav") { const id = el.getAttribute("data-id"); S.favs[id] = !S.favs[id]; save(); paint(); toast(S.favs[id] ? "Saved" : "Removed"); }
-}
-function boot() {
-  paint();
-  const sel = $("radius-sel");
-  if (sel) sel.value = String(S.radiusM || 1000);
-  if (S.harvestPhoto && $("h-preview")) { $("h-preview").src = S.harvestPhoto; $("h-preview").classList.remove("hidden"); }
-  const has = $("buy-pid") && $("buy-pid").value;
-  if ($("buy-form")) $("buy-form").classList.toggle("hidden", !has);
-  if ($("buy-empty-go")) $("buy-empty-go").classList.toggle("hidden", !!has);
-  show("screen-home");
-}
-document.addEventListener("click", (event) => {
-  const rail = event.target.closest && event.target.closest(".tabbar button[data-go]");
-  if (rail) { event.preventDefault(); show(rail.getAttribute("data-go")); return; }
-  const btn = event.target.closest && event.target.closest("[data-act]");
-  if (!btn) return;
-  event.preventDefault();
-  onAct(btn.getAttribute("data-act"), btn);
 });
-["buy-qty", "buy-km"].forEach((id) => { const el = $(id); if (el) el.addEventListener("input", quote); });
-const file = $("h-file");
-if (file) file.addEventListener("change", () => onPhoto(file));
-const rad = $("radius-sel");
-if (rad) rad.addEventListener("change", () => { S.radiusM = Number(rad.value) || 1000; save(); });
-const q = $("q");
-if (q) q.addEventListener("input", renderExplore);
-const pager = $("pager");
-if (pager) pager.addEventListener("scroll", () => {
-  const pages = [].slice.call(pager.querySelectorAll(".page"));
-  const i = Math.round(pager.scrollLeft / Math.max(pager.clientWidth, 1));
-  const id = pages[i] && pages[i].id;
-  if (!id) return;
-  document.querySelectorAll(".tabbar button").forEach((btn) => btn.classList.toggle("on", btn.getAttribute("data-go") === id));
-}, { passive: true });
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js?v=gp17").catch((err) => console.error("SW", err));
-boot();
+$("lang").addEventListener("click", () => { S.lang = S.lang === "tr" ? "en" : "tr"; save(); render(); $("lang").focus(); });
+$("bell").addEventListener("click", () => go("#bildirimler"));
+$("loc-btn").addEventListener("click", () => go("#konum"));
+$("demo-x").addEventListener("click", () => { S.demoHidden = true; save(); render(); });
+$("sheet-back").addEventListener("click", () => { if (history.length > 1 && document.referrer !== "x") history.back(); setTimeout(() => { if (!$("sheet").hidden) go("#" + lastTab); }, 120); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("sheet").hidden) go("#" + lastTab); });
+window.addEventListener("hashchange", render);
+
+function seedNotif() {
+  if (S.notifs.some((n) => n.id === SEED[0].id)) return;
+  const l = SEED[0];
+  if (!S.prefs.products.includes(l.p) || l.m > S.prefs.radius) return;
+  S.notifs.unshift({ id: l.id, p: l.p, read: false }); save();
+  if ((location.hash || "#yakin") === "#yakin") render();
+  live(notifText(S.notifs[0]).title);
+}
+render();
+setTimeout(seedNotif, 1500);
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js?v=gp18").catch(() => {});
+}

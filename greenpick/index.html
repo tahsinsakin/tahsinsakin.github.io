@@ -1,157 +1,75 @@
 <!doctype html>
-<html lang="en">
+<html lang="tr">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>GreenPick — Yakınındaki hasadı kendin topla</title>
+  <meta name="description" content="Yakınındaki bahçede çilek, domates, yeşillik toplanmaya hazır olduğunda haber al. Hasat Bileti al, git kendin topla. Ya da her pazar favori çiftliğinden sebze meyve kutusu." />
+  <link rel="canonical" href="https://tahsinsakin.github.io/greenpick/" />
+  <link rel="alternate" hreflang="tr" href="https://tahsinsakin.github.io/greenpick/" />
+  <link rel="alternate" hreflang="en" href="https://tahsinsakin.github.io/greenpick/?lang=en" />
+  <meta property="og:site_name" content="GreenPick" />
+  <meta property="og:title" content="GreenPick — Yakınındaki hasadı kendin topla" />
+  <meta property="og:description" content="300 metre ötende toplanmaya hazır çilek var. Hasat Bileti al, git kendin topla." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:url" content="https://tahsinsakin.github.io/greenpick/" />
+  <meta property="og:image" content="https://tahsinsakin.github.io/greenpick/img/strawberries.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#1A2E1C" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="GreenPick" />
-  <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="icon" href="./icon.svg" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" />
-  <link rel="stylesheet" href="./styles.css?v=gp17" />
-  <title>GreenPick</title>
+  <link rel="manifest" href="./manifest.webmanifest?v=gp18" />
+  <link rel="icon" href="./icon.svg?v=gp18" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon-180.png?v=gp18" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;600;700;800&display=swap" />
+  <link rel="stylesheet" href="./styles.css?v=gp18" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"GreenPick","url":"https://tahsinsakin.github.io/greenpick/","applicationCategory":"LifestyleApplication","operatingSystem":"iOS, Android, Web","inLanguage":["tr","en"],"description":"Yakınındaki bahçelerde toplanmaya hazır hasadı bulup kendin topla; her pazar favori çiftliğinden sebze meyve kutusu.","creator":{"@type":"Person","name":"Tahsin Sakin"}}</script>
 </head>
 <body>
   <div id="app">
+    <a class="skip" href="#main">İçeriğe geç</a>
     <header class="top">
-      <div class="safe"></div>
-      <div class="brandbar">
-        <div class="brand">
-          <span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#1A2E1C"/><path d="M16 8c6 4 9 10 8 16-4-1.4-7-4.6-8-8.6-1 4-4 7.2-8 8.6-1-6 2-12 8-16z" fill="#7CB518"/><rect x="15" y="16" width="2" height="7" rx="1" fill="#F7F4EE"/></svg></span>
-          <div><h1>GreenPick</h1><p class="tag">Fresh food. Direct from nearby farms.</p></div>
-        </div>
+      <div class="toprow">
+        <a class="brand" href="#yakin" aria-label="GreenPick ana sayfa">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2F6B4F"/><path d="M16 6c5 3 7.5 7.5 6.6 12.2-3.3-1-5.6-3.3-6.6-6.2-1 2.9-3.3 5.2-6.6 6.2C8.5 13.5 11 9 16 6z" fill="#C5E1A5"/><path d="M16 12v14" stroke="#F7F4EE" stroke-width="2" stroke-linecap="round"/></svg>
+          <h1>GreenPick</h1>
+        </a>
         <div class="tools">
-          <button type="button" class="iconbtn" data-act="push" aria-label="Alerts"><svg viewBox="0 0 24 24"><path d="M12 22a2.2 2.2 0 0 0 2.1-1.6H9.9A2.2 2.2 0 0 0 12 22Zm7-5V11a7 7 0 1 0-14 0v6L3 19v1h18v-1l-2-2Z" fill="currentColor"/></svg></button>
-          <button type="button" class="iconbtn" data-act="go" data-go="screen-profile" aria-label="Profile"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm0 2c-4 0-8 2-8 5v1h16v-1c0-3-4-5-8-5Z" fill="currentColor"/></svg></button>
+          <button class="iconbtn" id="lang" type="button" aria-label="Dili değiştir">EN</button>
+          <button class="iconbtn" id="bell" type="button" aria-label="Bildirimler">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+            <span class="dot" id="bell-dot" hidden></span>
+          </button>
         </div>
       </div>
+      <div class="loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg><span id="loc-text"></span><button type="button" id="loc-btn"></button></div>
+      <div class="demo" id="demo"><span id="demo-text"></span><button type="button" id="demo-x" aria-label="Kapat">✕</button></div>
     </header>
-    <div id="toast" class="toast hidden" role="status"></div>
-    <div class="pager" id="pager">
-      <section class="page" id="screen-home">
-        <button type="button" class="search" data-act="go" data-go="screen-explore"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.2-3.2" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>What’s fresh near you?</span></button>
-        <div class="chips" id="home-cats"></div>
-        <div class="rowhead"><h2>Fresh around you</h2><button type="button" class="textlink" data-act="go" data-go="screen-explore">See all</button></div>
-        <div id="home-hero"></div>
-        <div id="home-list" class="stack"></div>
-        <aside class="impact-strip">
-          <p class="eyebrow">Short chain · estimate</p>
-          <div class="miles"><span>Farm</span><i></i><span id="miles-n">—</span><i></i><span>You</span></div>
-          <div class="mini">
-            <div><b id="co2-n">0 kg</b><span>CO₂e avoided</span></div>
-            <div><b id="vegan-n">—</b><span>Plant-based share</span></div>
-            <div><b>300 m</b><span>Fence, no false ping</span></div>
-          </div>
-        </aside>
-      </section>
-      <section class="page" id="screen-explore">
-        <h2>Explore</h2>
-        <label class="sr" for="q">Search</label>
-        <input id="q" type="search" placeholder="Search strawberries, honey, bread…" />
-        <div class="chips" id="explore-cats"></div>
-        <div id="explore-list" class="stack"></div>
-      </section>
-      <section class="page" id="screen-map">
-        <h2>Map</h2>
-        <p class="lede">Pins stay offset. Exact GPS and phone stay locked until payment succeeds.</p>
-        <div class="mapwrap"><div class="mapbox"><iframe id="map-frame" title="Nearby farms" loading="lazy"></iframe></div><div class="pinrow" id="pinrow"></div></div>
-        <div class="split2"><button type="button" class="btn" data-act="gps">Use my location</button><button type="button" class="btn ghost" data-act="near">I’m at a stall</button></div>
-        <div id="geo-msg"></div>
-        <h3>Farms</h3><div id="farm-cards" class="stack"></div>
-        <h3>Alerts</h3><div id="notif-list" class="stack"></div>
-      </section>
-      <section class="page" id="screen-orders">
-        <button type="button" class="btn ghost back" data-act="go" data-go="screen-home">Back to Home</button>
-        <figure class="hero" id="buy-hero-wrap"><img id="buy-hero" src="./img/strawberries.jpg" width="1200" height="675" alt="" /><figcaption class="cap" id="buy-cap">Choose a harvest to buy</figcaption></figure>
-        <h2 id="buy-title">Your order</h2>
-        <p class="lede" id="buy-farm">Tap See & buy. Exact farm coordinates open only after a successful payment.</p>
-        <input type="hidden" id="buy-pid" />
-        <div id="buy-form" class="hidden">
-          <label for="buy-qty">Quantity (kg)</label><input id="buy-qty" type="number" min="1" value="1" inputmode="numeric" />
-          <label for="buy-km">Your trip (km)</label><input id="buy-km" type="number" min="0.2" step="0.1" value="0.3" inputmode="decimal" />
-          <div id="quote-box"></div>
-          <label for="buy-pan">Card · last digit 3 is declined</label><input id="buy-pan" inputmode="numeric" value="4242424242424242" autocomplete="off" />
-          <button type="button" class="btn" data-act="pay">Pay and unlock location</button>
-        </div>
-        <button type="button" class="btn ghost" data-act="go" data-go="screen-home" id="buy-empty-go">Browse harvests</button>
-        <div id="buy-msg"></div>
-        <h3>Receipts</h3><div id="order-list" class="stack"></div>
-      </section>
-      <section class="page" id="screen-profile">
-        <h2>Profile</h2>
-        <article class="who">
-          <span class="avatar" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm0 2c-4 0-8 2-8 5v1h16v-1c0-3-4-5-8-5Z" fill="#F7F4EE"/></svg></span>
-          <div>
-            <p class="eyebrow" id="who-role">Buyer</p>
-            <p class="who-name" id="who-name">Guest</p>
-            <p class="fine" id="who-sub">Ankara · exact GPS stays locked until payment</p>
-          </div>
-        </article>
-        <h3>How you use GreenPick</h3>
-        <div class="modegrid">
-          <button type="button" class="mode" data-act="role" data-role="CUSTOMER" id="role-c"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h14l-1.4 8.2A3 3 0 0 1 16.6 15H9.2L7 4Zm0 0L5.4 2H2v2h2.2L8 17h10v-2H9.2" fill="currentColor"/></svg><b>I’m buying</b><span>Food near you</span></button>
-          <button type="button" class="mode" data-act="role" data-role="FARMER" id="role-f"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5 3.2 8 8 7 13-3.2-1-5.6-3.4-6.4-6.6C11.8 12.6 9.4 15 6.2 16 5.2 11 8.2 6.2 12 3Z" fill="currentColor"/></svg><b>I grow food</b><span>List a harvest</span></button>
-          <button type="button" class="mode" data-act="simple" id="btn-simple"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4Zm2 5h12v2H6Zm3 5h6v2H9Z" fill="currentColor"/></svg><b>Simple Mode</b><span>Larger type</span></button>
-          <button type="button" class="mode" data-act="vegan" id="btn-vegan"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c6 4 9 10 8 16-4-1.4-7-4.6-8-8.6-1 4-4 7.2-8 8.6C3 13 6 7 12 3Z" fill="currentColor"/></svg><b>Plant-based</b><span>Hide eggs and honey</span></button>
-        </div>
-        <h3>Harvest alerts</h3>
-        <div class="panel">
-          <label for="radius-sel">List radius</label>
-          <select id="radius-sel"><option value="300">300 m fence</option><option value="500">500 m</option><option value="1000" selected>1 km</option><option value="3000">3 km</option><option value="5000">5 km</option><option value="10000">10 km</option></select>
-          <p class="fine">This only changes the list. A ping still fires only inside 300 m.</p>
-          <button type="button" class="btn" data-act="push">Turn on harvest alerts</button>
-          <div id="alert-msg"></div>
-        </div>
-        <h3>This device</h3>
-        <div id="impact-grid" class="statgrid"></div>
-        <p class="fine">CO₂e is an estimate: assumed 8 km shop trip minus this trip, times 0.12 kg/km, plus 0.35 kg handling. Not a life-cycle study and not a zero-carbon certificate.</p>
-        <div class="sell" id="sell-panel">
-          <h3>Sell what you grow</h3>
-          <p class="lede">Photo, name, kilos, price. Publish. No warehouse required.</p>
-          <img id="h-preview" class="photo hidden" alt="Harvest photograph" />
-          <label for="h-file">Photo</label><input id="h-file" type="file" accept="image/*" capture="environment" />
-          <label for="h-name">Product</label><input id="h-name" value="Strawberries" />
-          <div class="split2"><div><label for="h-stock">Kilos</label><input id="h-stock" type="number" value="3" inputmode="numeric" /></div><div><label for="h-price">€ / kg</label><input id="h-price" type="number" value="4.5" inputmode="decimal" /></div></div>
-          <label for="h-when">Harvested</label><input id="h-when" value="Today, 09:15" />
-          <label for="h-eu">Officially organic?</label>
-          <select id="h-eu"><option value="organic">EU Organic Certified</option><option value="conv">In conversion</option><option value="none" selected>Not certified</option></select>
-          <label for="h-cat">Category</label>
-          <select id="h-cat"><option>Fruit</option><option>Vegetable</option><option>Greens</option><option>Pantry</option><option>Bakery</option><option>Eggs</option><option>Honey</option><option>Dairy</option><option>Meat</option></select>
-          <label for="h-desc">Note</label><textarea id="h-desc">Picked this morning.</textarea>
-          <button type="button" class="btn" data-act="publish">Publish harvest</button>
-          <div id="h-msg"></div>
-          <h3>Handover</h3>
-          <label for="nfc-order">Order id</label><input id="nfc-order" placeholder="gp…" />
-          <label for="nfc-secret">Handover code</label><input id="nfc-secret" />
-          <button type="button" class="btn ghost" data-act="nfc">Verify handover</button>
-          <div id="nfc-msg"></div>
-        </div>
-        <p class="fine grower-hint" id="grower-hint">Switch to I grow food to list a harvest and verify handover.</p>
-        <h3>How the chain works</h3>
-        <div class="chain"><div class="good"><b>GreenPick</b><span>Farm → nearby buyer</span></div><div><b>Typical long route</b><span>Farm → collector → warehouse → store → buyer</span></div></div>
-        <h3>European food system</h3>
-        <p class="fine">References only. GreenPick is not an EU body and is not EU-funded or endorsed.</p>
-        <div class="refs">
-          <a class="ref" href="https://food.ec.europa.eu/horizontal-topics/farm-fork-strategy_en" target="_blank" rel="noopener">Farm to Fork Strategy</a>
-          <a class="ref" href="https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/european-green-deal_en" target="_blank" rel="noopener">European Green Deal</a>
-          <a class="ref" href="https://eur-lex.europa.eu/eli/reg/2018/848/oj" target="_blank" rel="noopener">EU Organic Regulation 2018/848</a>
-          <a class="ref" href="https://agriculture.ec.europa.eu/common-agricultural-policy_en" target="_blank" rel="noopener">Common Agricultural Policy</a>
-        </div>
-        <button type="button" class="btn ghost" data-act="reset">Reset demo</button>
-      </section>
-    </div>
-    <nav class="tabbar" id="dock" aria-label="Main">
-      <button type="button" data-go="screen-home" class="on"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1Z"/></svg><span>Home</span></button>
-      <button type="button" data-go="screen-explore"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.2 16.2 20 20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Explore</span></button>
-      <button type="button" data-go="screen-map"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12Zm0-9.5A2.5 2.5 0 1 1 14.5 10 2.5 2.5 0 0 1 12 12.5Z"/></svg><span>Map</span></button>
-      <button type="button" data-go="screen-orders"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4h14l-1.4 8.2A3 3 0 0 1 16.6 15H9.2L7 4Zm0 0L5.4 2H2v2h2.2L8 17h10v-2H9.2"/><circle cx="9" cy="20.5" r="1.4" fill="currentColor"/><circle cx="17" cy="20.5" r="1.4" fill="currentColor"/></svg><span>Orders</span></button>
-      <button type="button" data-go="screen-profile"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm0 2c-4 0-8 2-8 5v1h16v-1c0-3-4-5-8-5Z"/></svg><span>Profile</span></button>
+
+    <main id="main" tabindex="-1"></main>
+
+    <nav class="tabbar" aria-label="Ana menü">
+      <a href="#yakin" data-tab="yakin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg><span data-t="tabNear"></span></a>
+      <a href="#kutu" data-tab="kutu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span data-t="tabBox"></span></a>
+      <a href="#biletler" data-tab="biletler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg><span data-t="tabTickets"></span><span class="dot" id="tix-dot" hidden></span></a>
+      <a href="#profil" data-tab="profil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg><span data-t="tabProfile"></span></a>
     </nav>
+
+    <section class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="sheethead">
+        <button class="iconbtn" id="sheet-back" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <h2 id="sheet-title"></h2>
+      </div>
+      <div class="scroll" id="sheet-body"></div>
+    </section>
+    <div class="sr" aria-live="polite" id="live"></div>
   </div>
-  <script src="./app.js?v=gp17"></script>
+  <noscript><p style="padding:16px;color:#fff">GreenPick JavaScript gerektirir. <a href="./kendin-topla/" style="color:#C5E1A5">Kendin topla nasıl çalışır?</a></p></noscript>
+  <script src="./app.js?v=gp18"></script>
 </body>
 </html>
