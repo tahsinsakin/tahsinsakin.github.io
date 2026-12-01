@@ -4,31 +4,31 @@ const KEY = "greenpick.v18";
 const T = {
   tr: {
     tabNear: "Yakınında", tabBox: "Kutu", tabTickets: "Biletler", tabProfile: "Profil",
-    demo: "Demo · ödeme ve bildirimler simüle edilir", loc: "Ayrancı, Çankaya · demo konum", locBtn: "Değiştir",
-    nearTitle: "Yakınında toplanmaya hazır", nearLede: "Çiftçiler hasat hazır olduğunda ilan açar. Bileti al, git kendin topla.",
-    all: "Tümü", inRadius: "Bildirim yarıçapında ({r})", further: "Biraz daha uzakta",
-    emptyFeed: "Bu üründe şu an hazır hasat yok. Bildirimin açık kalsın, hazır olunca haber veririz.",
-    away: "ötende", left: "~{kg} kg kaldı", updated: "Çiftçi {m} dk önce güncelledi", from: "Sepet {p}'den",
-    st_bol: "Bol", st_az: "Az kaldı", st_son: "Bitmek üzere", vegan: "Vegan üretim beyanı", fav: "Çiftliği favorile",
-    notifTitle: "{e} {d} ötende toplanmaya hazır {p}", notifSub: "{f} · {kg} kg · bilet {p}'den",
+    demo: "Deneme sürümü, ödemeler gerçek değil.", loc: "Ayrancı, Çankaya (deneme konumu)", locBtn: "Değiştir",
+    nearTitle: "Bugün bahçelerde ne var?", nearLede: "Komşu bahçelerde olgunlaşanlar. Saatini seç, sepetini kap, gel kendin topla.",
+    all: "Tümü", inRadius: "{r} içinde", further: "Biraz yol ister",
+    emptyFeed: "Bu üründen şu an olgunlaşan yok. Bildirimin açık kalsın, ilk toplanan sana haber versin.",
+    away: "ötende", left: "~{kg} kg kaldı", updated: "{who}, {m} dk önce baktı", from: "sepeti {p}",
+    st_bol: "Bol bol", st_az: "Azalıyor", st_son: "Son kasalar", vegan: "Hayvansal girdi yok (çiftçi beyanı)", fav: "Çiftliği favorile",
+    notifTitle: "{d} ötende {p} toplanmaya hazır", notifSub: "{f}, yaklaşık {kg} kg var. Sepeti {p}.",
     farmer: "Çiftçi", basket: "Sepet seç", basketS: "Küçük", basketM: "Orta", basketL: "Büyük",
     basketSn: "~1 kg", basketMn: "~2 kg", basketLn: "~4 kg", slot: "Saat dilimi", slotLeft: "{n} yer", full: "Dolu",
-    guarantee: "Bulamazsan iade: Ürün bitmişse tek dokunuşla paranı geri al, üstüne 25 ₺ kredi.",
-    escrow: "Ödemen emanette bekler; kapıda biletini okuttuğunda çiftçiye geçer.",
-    consent: "Ön bilgilendirme formunu ve mesafeli satış sözleşmesini okudum, kabul ediyorum.", legalLink: "Metinler",
-    pay: "Öde ve bileti al · {p}", payNote: "Demo: gerçek kart bilgisi istenmez, para çekilmez.", credit: "{c} kredi düşüldü",
-    soldOut: "Bu ilan tükendi.", tickets: "Biletlerim", ticket: "Hasat Bileti", noTickets: "Henüz biletin yok. Yakınındaki hasada göz at.",
+    guarantee: "Gittiğinde ürün kalmamışsa paran geri, üstüne 25 ₺ de bizden.",
+    escrow: "Paran biz de durur, sen kapıda biletini gösterince çiftçiye geçer.",
+    consent: "Ön bilgilendirme formunu ve mesafeli satış sözleşmesini okudum, kabul ediyorum.", legalLink: "Sözleşme metinlerini oku",
+    pay: "{p} öde, bileti al", payNote: "Demo: gerçek kart bilgisi istenmez, para çekilmez.", credit: "{c} kredi düşüldü",
+    soldOut: "Bu ilan tükendi.", tickets: "Biletlerim", ticket: "Hasat Bileti", noTickets: "Henüz biletin yok. Bugün bahçelerde ne var, bir bak.",
     goNear: "Yakınındaki hasada bak", active: "Aktif", used: "Kullanıldı", refunded: "İade edildi", past: "Geçmiş",
     exact: "Tam konum", gate: "Giriş", directions: "Yol tarifi", apple: "Apple Haritalar", google: "Google Haritalar",
     scan: "Kapıda okut (demo)", scanned: "Bilet okutuldu. İyi hasatlar!", refund: "Ürün bitmişti, iade al",
     refundedMsg: "{p} iade edildi ve 25 ₺ kredi eklendi.", share: "Arkadaşına gönder", shared: "Bilet bilgisi kopyalandı.",
     showGate: "Bu kodu kapıda çiftçiye göster.", walletCredit: "Kredin: {c}", demoQr: "Demo QR",
-    boxTitle: "Pazar Kutusu", boxLede: "Favori çiftliğinden mevsim sebze ve meyvesi, her pazar sabahı kapında.",
+    boxTitle: "Pazar Kutusu", boxLede: "Sevdiğin çiftlik ne topladıysa, pazar sabahı kapında.",
     pickFarm: "Çiftlik", size: "Kutu boyu", sizeS: "Küçük", sizeM: "Orta", sizeL: "Büyük", sizeSn: "1–2 kişi", sizeMn: "3–4 kişi", sizeLn: "5+ kişi",
     plan: "Plan", weekly: "Her pazar", weeklyN: "Abonelik", flex: "Esnek", flexN: "Sadece seçtiğim hafta",
-    defaultBox: "Bu haftanın kutusu (çiftçinin seçimi)", subscribe: "Başlat · haftalık {p}", order: "Bu pazar için sipariş ver · {p}",
+    defaultBox: "Bu hafta kutuda ne var?", subscribe: "Her pazar gelsin, haftalık {p}", order: "Sadece bu pazar, {p}",
     boxConsent: "Aboneliği istediğim an uygulamadan iptal edebileceğimi biliyorum; ön bilgilendirme ve mesafeli satış metinlerini kabul ediyorum.",
-    nextDelivery: "Sonraki teslimat", delWindow: "Pazar {d} · 09:00–12:00", cutoff: "Değişiklik için kalan süre", cutoffAt: "Cuma 21:00'de kapanır",
+    nextDelivery: "Sonraki teslimat", delWindow: "{d} pazar, 09:00 ile 12:00 arası", cutoff: "Değişiklik için kalan süre", cutoffAt: "Cuma 21:00'de kapanır",
     locked: "Bu haftanın kutusu hazırlanıyor; değişiklikler gelecek haftaya geçer.",
     swap: "Değiştir", swapped: "{a} yerine {b} geldi", skip: "Bu haftayı atla", unskip: "Atlamayı geri al", skipped: "Bu hafta atlandı. Ücret alınmayacak.",
     pause: "Duraklat", resume: "Devam ettir", paused: "Abonelik duraklatıldı.", cancel: "Aboneliği iptal et", cancelSure: "Evet, iptal et",
@@ -37,36 +37,36 @@ const T = {
     delivery: "Bildirim sıklığı", instant: "Anında", instantN: "Favori çiftlik + seçtiğin ürünler", digest: "Günlük özet", digestN: "Her sabah 08:00",
     quiet: "Sessiz saatler (22:00–08:00)", enablePush: "Telefon bildirimlerini aç", pushOk: "Bildirim izni verildi. Örnek bildirim gönderildi.",
     pushNo: "İzin verilmedi. Ayarlar'dan açabilirsin.", pushNA: "Bu tarayıcı bildirim desteklemiyor. iPhone'da önce Paylaş → Ana Ekrana Ekle.",
-    farmerMode: "Çiftçi misin? 30 saniyede ilan aç", about: "GreenPick nedir?", how: "Kendin topla nasıl çalışır", boxInfo: "Pazar Kutusu", forFarmers: "Çiftçiler için", legal: "KVKK ve sözleşmeler",
+    farmerMode: "Bahçen mi var? Hasadını duyur", about: "GreenPick nedir?", how: "Kendin topla nasıl çalışır", boxInfo: "Pazar Kutusu", forFarmers: "Çiftçiler için", legal: "KVKK ve sözleşmeler",
     reset: "Demo verilerini sıfırla", resetDone: "Demo verileri sıfırlandı.",
     locTitle: "Konum", locLede: "Konumunu yalnızca yakındaki hasadı göstermek için kullanırız. İstersen semtini yaz.",
     useGps: "Konumumu kullan", gpsOk: "Konum alındı. Demo mesafeler korunuyor.", gpsNo: "Konum alınamadı. Semtini yazabilirsin.", district: "Semt / ilçe", save: "Kaydet",
     notifList: "Bildirimler", noNotifs: "Henüz bildirim yok.",
     fTitle: "Hasat ilanı aç", fLede: "Üç adım: ürün, yarıçap, miktar. Yayınlayınca yarıçaptaki herkese bildirim gider.",
-    fStep1: "1 · Ne hazır?", fStep2: "2 · Kime haber verelim?", fStep3: "3 · Ne kadar, kaç kişi?", reach: "~{n} kişiye bildirim gider",
+    fStep1: "Ne olgunlaştı?", fStep2: "Kime haber verelim?", fStep3: "Ne kadar var, kaç kişi gelsin?", reach: "~{n} kişiye bildirim gider",
     reachNote: "Demo tahmin: yarıçaptaki bildirim açık GreenPick kullanıcıları.", kg: "Hazır miktar (kg)", cap: "Saat başı kişi",
     prices: "Sepet fiyatları (₺)", slots: "Bugün açık saatler", note: "Toplayıcılara not", notePh: "Ör. arka kapıdan girin, eldiven bizde.",
     publish: "Yayınla", published: "İlanın yayında. ~{n} kişiye bildirim gitti.", myListings: "Yayındaki ilanların", markDone: "Bitti olarak işaretle",
     doneMsg: "İlan kapatıldı. Kullanılmamış biletlere otomatik iade gider.", yourGarden: "Senin bahçen", pickProduct: "Önce ürünü seç.",
     p_cilek: "çilek", p_domates: "domates", p_yesillik: "yeşillik", p_fasulye: "taze fasulye", p_maydanoz: "maydanoz",
     P_cilek: "Çilek", P_domates: "Domates", P_yesillik: "Yeşillik", P_fasulye: "Taze fasulye", P_maydanoz: "Maydanoz",
-    back: "Geri", today: "bugün", days: "g", hours: "sa", mins: "dk", foot: "© 2026 Tahsin Sakin · GreenPick demo"
+    back: "Geri", today: "bugün", days: "g", hours: "sa", mins: "dk", foot: "© 2026 Tahsin Sakin. GreenPick deneme sürümü."
   },
   en: {
     tabNear: "Nearby", tabBox: "Box", tabTickets: "Tickets", tabProfile: "Profile",
-    demo: "Demo · payments and alerts are simulated", loc: "Ayrancı, Çankaya · demo location", locBtn: "Change",
-    nearTitle: "Ready to pick near you", nearLede: "Farmers post when the harvest is ready. Get a ticket, go pick it yourself.",
-    all: "All", inRadius: "Inside your alert radius ({r})", further: "A bit further",
+    demo: "Trial version, payments aren't real.", loc: "Ayrancı, Çankaya (trial location)", locBtn: "Change",
+    nearTitle: "What's ripe in the gardens today?", nearLede: "Neighbourhood gardens with something ready. Pick a time, grab a basket, come and pick.",
+    all: "All", inRadius: "Within {r}", further: "Worth the trip",
     emptyFeed: "Nothing ready for this crop right now. Keep alerts on and we'll tell you.",
-    away: "away", left: "~{kg} kg left", updated: "Farmer updated {m} min ago", from: "Basket from {p}",
-    st_bol: "Plenty", st_az: "Running low", st_son: "Almost gone", vegan: "Vegan-grown (farmer's statement)", fav: "Favourite this farm",
-    notifTitle: "{e} {p} ready to pick {d} away", notifSub: "{f} · {kg} kg · tickets from {p}",
+    away: "away", left: "~{kg} kg left", updated: "{who} checked {m} min ago", from: "basket {p}",
+    st_bol: "Plenty", st_az: "Getting low", st_son: "Last crates", vegan: "No animal inputs (farmer's word)", fav: "Favourite this farm",
+    notifTitle: "{p} ready to pick {d} away", notifSub: "{f}, about {kg} kg. Baskets from {p}.",
     farmer: "Farmer", basket: "Choose a basket", basketS: "Small", basketM: "Medium", basketL: "Large",
     basketSn: "~1 kg", basketMn: "~2 kg", basketLn: "~4 kg", slot: "Time slot", slotLeft: "{n} spots", full: "Full",
     guarantee: "Can't find it, money back: if the crop is gone, one tap refunds you plus ₺25 credit.",
     escrow: "Your payment is held and released to the farmer when your ticket is scanned at the gate.",
-    consent: "I have read and accept the pre-contract information and the distance sales agreement.", legalLink: "Documents",
-    pay: "Pay and get ticket · {p}", payNote: "Demo: no card details, no money taken.", credit: "{c} credit applied",
+    consent: "I have read and accept the pre-contract information and the distance sales agreement.", legalLink: "Read the documents",
+    pay: "Pay {p}, get ticket", payNote: "Demo: no card details, no money taken.", credit: "{c} credit applied",
     soldOut: "This listing is sold out.", tickets: "My tickets", ticket: "Harvest Ticket", noTickets: "No tickets yet. Browse the harvest near you.",
     goNear: "See harvest nearby", active: "Active", used: "Used", refunded: "Refunded", past: "Past",
     exact: "Exact location", gate: "Entrance", directions: "Directions", apple: "Apple Maps", google: "Google Maps",
@@ -76,9 +76,9 @@ const T = {
     boxTitle: "Sunday Box", boxLede: "Seasonal produce from your favourite farm, at your door every Sunday morning.",
     pickFarm: "Farm", size: "Box size", sizeS: "Small", sizeM: "Medium", sizeL: "Large", sizeSn: "1–2 people", sizeMn: "3–4 people", sizeLn: "5+ people",
     plan: "Plan", weekly: "Every Sunday", weeklyN: "Subscription", flex: "Flex", flexN: "Only weeks I choose",
-    defaultBox: "This week's box (farmer's pick)", subscribe: "Start · {p} weekly", order: "Order for this Sunday · {p}",
+    defaultBox: "What's in the box this week?", subscribe: "Every Sunday, {p} a week", order: "Just this Sunday, {p}",
     boxConsent: "I know I can cancel any time in the app; I accept the pre-contract information and distance sales agreement.",
-    nextDelivery: "Next delivery", delWindow: "Sunday {d} · 09:00–12:00", cutoff: "Time left to make changes", cutoffAt: "Closes Friday 21:00",
+    nextDelivery: "Next delivery", delWindow: "Sunday {d}, between 09:00 and 12:00", cutoff: "Time left to make changes", cutoffAt: "Closes Friday 21:00",
     locked: "This week's box is being packed; changes apply from next week.",
     swap: "Swap", swapped: "{b} instead of {a}", skip: "Skip this week", unskip: "Undo skip", skipped: "This week is skipped. You won't be charged.",
     pause: "Pause", resume: "Resume", paused: "Subscription paused.", cancel: "Cancel subscription", cancelSure: "Yes, cancel",
@@ -87,23 +87,31 @@ const T = {
     delivery: "Alert frequency", instant: "Instant", instantN: "Favourite farms + chosen crops", digest: "Daily digest", digestN: "Every morning 08:00",
     quiet: "Quiet hours (22:00–08:00)", enablePush: "Turn on phone notifications", pushOk: "Permission granted. A sample alert was sent.",
     pushNo: "Permission denied. You can enable it in Settings.", pushNA: "This browser can't show notifications. On iPhone, first Share → Add to Home Screen.",
-    farmerMode: "Are you a farmer? Post in 30 seconds", about: "What is GreenPick?", how: "How pick-your-own works", boxInfo: "Sunday Box", forFarmers: "For farmers", legal: "Privacy and terms",
+    farmerMode: "Got a garden? Announce your harvest", about: "What is GreenPick?", how: "How pick-your-own works", boxInfo: "Sunday Box", forFarmers: "For farmers", legal: "Privacy and terms",
     reset: "Reset demo data", resetDone: "Demo data reset.",
     locTitle: "Location", locLede: "We only use your location to show harvest nearby. You can type your district instead.",
     useGps: "Use my location", gpsOk: "Location received. Demo distances are kept.", gpsNo: "Couldn't get location. Type your district instead.", district: "District", save: "Save",
     notifList: "Alerts", noNotifs: "No alerts yet.",
     fTitle: "Post a harvest", fLede: "Three steps: crop, radius, amount. Everyone in the radius is alerted when you publish.",
-    fStep1: "1 · What's ready?", fStep2: "2 · Who should we tell?", fStep3: "3 · How much, how many people?", reach: "~{n} people will be alerted",
+    fStep1: "What's ripe?", fStep2: "Who should we tell?", fStep3: "How much is there, how many can come?", reach: "~{n} people will be alerted",
     reachNote: "Demo estimate: GreenPick users with alerts on inside the radius.", kg: "Ready amount (kg)", cap: "People per hour",
     prices: "Basket prices (₺)", slots: "Open hours today", note: "Note for pickers", notePh: "E.g. use the back gate, gloves provided.",
     publish: "Publish", published: "You're live. ~{n} people alerted.", myListings: "Your live listings", markDone: "Mark as picked out",
     doneMsg: "Listing closed. Unused tickets are refunded automatically.", yourGarden: "Your garden", pickProduct: "Choose a crop first.",
     p_cilek: "strawberries", p_domates: "tomatoes", p_yesillik: "greens", p_fasulye: "green beans", p_maydanoz: "parsley",
     P_cilek: "Strawberries", P_domates: "Tomatoes", P_yesillik: "Greens", P_fasulye: "Green beans", P_maydanoz: "Parsley",
-    back: "Back", today: "today", days: "d", hours: "h", mins: "min", foot: "© 2026 Tahsin Sakin · GreenPick demo"
+    back: "Back", today: "today", days: "d", hours: "h", mins: "min", foot: "© 2026 Tahsin Sakin. GreenPick trial version."
   }
 };
-const EMOJI = { cilek: "🍓", domates: "🍅", yesillik: "🥬", fasulye: "🫛", maydanoz: "🌿" };
+const STROKE = 'stroke="#20231F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"';
+const ICON = {
+  cilek: `<path d="M16 28.5c-6-5-10-9.6-10-13.8 0-4.2 4.2-6.2 10-6.2s10 2 10 6.2c0 4.2-4 8.8-10 13.8z" fill="#D93A2C" ${STROKE}/><path d="M16 9.2c-1-2.3-2.8-3.4-5.3-3 .9 1.6 2 2.4 3.4 2.8-1.9.2-3.6 1-4.6 2.7 2.3.6 4.5.1 6.5-1.4 2 1.5 4.2 2 6.5 1.4-1-1.7-2.7-2.5-4.6-2.7 1.4-.4 2.5-1.2 3.4-2.8-2.5-.4-4.3.7-5.3 3z" fill="#3E8E4A" ${STROKE}/><g fill="#FFE3A3"><ellipse cx="11.5" cy="15" rx=".8" ry="1.1"/><ellipse cx="16.5" cy="14" rx=".8" ry="1.1"/><ellipse cx="21" cy="15.5" rx=".8" ry="1.1"/><ellipse cx="13.5" cy="19.5" rx=".8" ry="1.1"/><ellipse cx="18.8" cy="20" rx=".8" ry="1.1"/><ellipse cx="16" cy="24.2" rx=".8" ry="1.1"/></g>`,
+  domates: `<path d="M16 27.5c-6.6 0-11.2-3.5-11.2-9.2 0-5.4 4.6-9 11.2-9s11.2 3.6 11.2 9c0 5.7-4.6 9.2-11.2 9.2z" fill="#D9432F" ${STROKE}/><path d="M16 9.6l-3.8-3.1.9 3.5-4.1.6 4.4 1.6L16 15l2.6-2.8 4.4-1.6-4.1-.6.9-3.5z" fill="#3E8E4A" ${STROKE}/><path d="M9.6 17.6c.4-1.9 1.8-3.1 3.4-3.5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".75"/>`,
+  yesillik: `<path d="M8.4 27.6C7 19.8 10 12.6 18 7.4c2.3 6.4 1 14-8 19.6" fill="#4F9A4A" ${STROKE}/><path d="M13.8 27.6c2.2-6.8 7-10.8 13.4-11.8-1 6.2-5.4 11-12.6 12" fill="#86BE5E" ${STROKE}/><path d="M9.4 26.4c1.8-5.4 4.6-10.2 8-15M15.2 26.6c3-3 6.2-5.6 10-8.6" fill="none" ${STROKE} opacity=".55"/>`,
+  fasulye: `<path d="M5.6 23.4c4.4-.8 7.4-3.8 10.3-8.6 2.8-4.7 5.8-8 10.6-9.3 1.2 4.6-.6 9.3-4.8 13.4-4.4 4.3-9.8 6.8-16.1 4.5z" fill="#86BE5E" ${STROKE}/><g fill="#C2E39A" stroke="#20231F" stroke-width="1.1"><ellipse cx="11.6" cy="20.2" rx="2" ry="1.7"/><ellipse cx="16.4" cy="15.6" rx="2" ry="1.7"/><ellipse cx="21" cy="11" rx="2" ry="1.7"/></g><path d="M26.5 5.5c.8-1.2 1.6-1.8 2.6-2" fill="none" ${STROKE}/>`,
+  maydanoz: `<path d="M16 29V14.5M16 20.5l-5.6-6M16 18.2l5.6-5" fill="none" stroke="#3E7A3A" stroke-width="1.6" stroke-linecap="round"/><g fill="#5FA24E" ${STROKE}><path d="M7.6 13.8c-2-1-1.9-3.9.1-4.7 1-2 3.9-1.9 4.7 0 2 .1 2.8 2.9.9 4-1 2-3.9 1.9-5.7.7z"/><path d="M19.3 11.2c-1-2 .1-4.1 2.2-4 1-2.1 3.9-1.2 3.9.9 2.1 1 1 4-1 4.1-1.1 2-4 1-5.1-1z"/><path d="M13 8.4c-1-2 .9-4.1 3-3.1 2-1 4 1 3 3.1 1 2-1 3.4-3 3.1-2.1 1-4-1.1-3-3.1z"/></g>`
+};
+const ico = (p, cls) => `<svg viewBox="0 0 32 32" aria-hidden="true"${cls ? ` class="${cls}"` : ""}>${ICON[p] || ICON.yesillik}</svg>`;
 const PRODUCTS = ["cilek", "domates", "yesillik", "fasulye", "maydanoz"];
 const IMG = { cilek: "strawberries.jpg", domates: "tomatoes.jpg", yesillik: "greens.jpg", fasulye: "green-beans.jpg", maydanoz: "parsley.jpg" };
 
@@ -133,6 +141,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const t = (k, vars) => { let s = (T[S.lang] && T[S.lang][k]) || T.tr[k] || k; if (vars) for (const v in vars) s = s.split("{" + v + "}").join(vars[v]); return s; };
+const cap = (x) => x.charAt(0).toLocaleUpperCase(S.lang === "tr" ? "tr-TR" : "en-GB") + x.slice(1);
 const L = (o) => (o && typeof o === "object" ? o[S.lang] || o.tr : o);
 const tl = (n) => (S.lang === "tr" ? n.toLocaleString("tr-TR") + " ₺" : "₺" + n.toLocaleString("en-GB"));
 const dist = (m) => (m < 1000 ? m + " m" : (m / 1000).toLocaleString(S.lang === "tr" ? "tr-TR" : "en-GB", { maximumFractionDigits: 1 }) + " km");
@@ -162,18 +171,21 @@ function qr(code) {
 }
 
 /* ---------- Görünümler ---------- */
-function card(l) {
+function card(l, big) {
   const favOn = S.favs.includes(l.id);
-  return `<article class="hcard">
+  const d = dist(l.m), sp = d.split(" ");
+  const stamp = l.mineFlag ? `<span class="stamp mine">${esc(t("yourGarden"))}</span>` : `<span class="stamp"><span>${esc(sp[0])}<small>${esc(sp[1] || "")}</small></span></span>`;
+  return `<article class="hcard${big ? " big" : ""}">
     <a class="cardlink" href="#h-${esc(l.id)}">
-      <div class="media"><img src="./img/${esc(l.img)}" alt="" loading="lazy" width="1200" height="750"/><span class="dist">${esc(l.mineFlag ? t("yourGarden") : dist(l.m))}</span></div>
+      <div class="photo"><img src="./img/${esc(l.img)}" alt="" loading="lazy" width="1200" height="900"/>${stamp}
+        <span class="tag">${esc(t("P_" + l.p))}<small>${esc(t("from", { p: tl(l.price[0]) }))}</small></span></div>
       <div class="body">
-        <div class="row"><strong>${EMOJI[l.p] || ""} ${esc(t("P_" + l.p))}</strong><span class="price">${esc(t("from", { p: tl(l.price[0]) }))}</span></div>
-        <p class="meta">${esc(l.mineFlag ? t("yourGarden") : l.farm)} · ${esc(t("updated", { m: l.upd }))}</p>
-        <span class="status ${l.st === "az" ? "low" : l.st === "son" ? "last" : ""}"><i aria-hidden="true"></i>${esc(t("st_" + l.st))} · ${esc(t("left", { kg: l.kg }))}</span>
+        <p class="name">${ico(l.p)}${esc(l.mineFlag ? t("yourGarden") : l.farm)}</p>
+        <p class="meta">${esc(t("updated", { who: l.who.split(" ")[0], m: l.upd }))}</p>
+        <span class="status ${l.st === "az" ? "low" : l.st === "son" ? "last" : ""}"><i aria-hidden="true"></i>${esc(t("st_" + l.st))}, ${esc(t("left", { kg: l.kg }))}</span>
       </div>
     </a>
-    <button class="fav" type="button" data-fav="${esc(l.id)}" aria-pressed="${favOn}" aria-label="${esc(t("fav"))}: ${esc(l.farm)}"><svg viewBox="0 0 24 24" fill="${favOn ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></button>
+    <button class="fav" type="button" data-fav="${esc(l.id)}" aria-pressed="${favOn}" aria-label="${esc(t("fav"))}: ${esc(l.farm)}"><svg viewBox="0 0 24 24" fill="${favOn ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.6c-4.9-3.3-8.4-6.5-8.4-10.6 0-2.7 2-4.7 4.5-4.7 1.7 0 3 .9 3.9 2.3.9-1.4 2.2-2.3 3.9-2.3 2.5 0 4.5 2 4.5 4.7 0 4.1-3.5 7.3-8.4 10.6z"/></svg></button>
   </article>`;
 }
 
@@ -182,20 +194,20 @@ function viewNear() {
   const ls = listings().filter((l) => filter === "all" || l.p === filter).sort((a, b) => a.m - b.m);
   const inR = ls.filter((l) => l.m <= S.prefs.radius), out = ls.filter((l) => l.m > S.prefs.radius);
   const top = S.notifs.find((n) => !n.read);
-  const banner = top ? `<a class="banner" href="#h-${esc(top.id)}"><span class="em" aria-hidden="true">${EMOJI[top.p] || "🌱"}</span><span><b>${esc(notifText(top).title)}</b><span>${esc(notifText(top).sub)}</span></span></a>` : "";
-  const chips = ["all"].concat(PRODUCTS).map((p) => `<button class="chip" type="button" data-filter="${p}" aria-pressed="${filter === p}">${p === "all" ? esc(t("all")) : EMOJI[p] + " " + esc(t("P_" + p))}</button>`).join("");
+  const banner = top ? `<a class="banner" href="#h-${esc(top.id)}">${ico(top.p)}<span><b>${esc(notifText(top).title)}</b><span>${esc(notifText(top).sub)}</span></span></a>` : "";
+  const chips = ["all"].concat(PRODUCTS).map((p) => `<button class="chip${p === "all" ? " noicon" : ""}" type="button" data-filter="${p}" aria-pressed="${filter === p}">${p === "all" ? esc(t("all")) : ico(p) + esc(t("P_" + p))}</button>`).join("");
   return `${banner}<h2>${esc(t("nearTitle"))}</h2><p class="lede">${esc(t("nearLede"))}</p>
     <div class="chips" role="group" aria-label="${esc(t("products"))}">${chips}</div>
     ${ls.length ? "" : `<p class="empty">${esc(t("emptyFeed"))}</p>`}
-    ${inR.length ? `<h3>${esc(t("inRadius", { r: dist(S.prefs.radius) }))}</h3><div class="stack">${inR.map(card).join("")}</div>` : ""}
-    ${out.length ? `<h3>${esc(t("further"))}</h3><div class="stack">${out.map(card).join("")}</div>` : ""}
-    <a class="btn ghost mt24" href="#ciftci">🧑‍🌾 ${esc(t("farmerMode"))}</a>
+    ${inR.length ? `<h3>${esc(t("inRadius", { r: dist(S.prefs.radius) }))}</h3>${card(inR[0], true)}${inR.length > 1 ? `<div class="grid2 mt24">${inR.slice(1).map((l) => card(l)).join("")}</div>` : ""}` : ""}
+    ${out.length ? `<h3>${esc(t("further"))}</h3><div class="grid2">${out.map((l) => card(l)).join("")}</div>` : ""}
+    <a class="btn ghost mt24" href="#ciftci">${esc(t("farmerMode"))}</a>
     ${footer()}`;
 }
 function notifText(n) {
   const l = byId(n.id) || SEED.find((s) => s.id === n.id) || S.mine.find((s) => s.id === n.id);
   if (!l) return { title: "", sub: "" };
-  return { title: t("notifTitle", { e: "", d: dist(l.m), p: t("p_" + l.p) }).trim(), sub: t("notifSub", { f: l.farm, kg: l.kg, p: tl(l.price[0]) }) };
+  return { title: cap(t("notifTitle", { d: dist(l.m), p: t("p_" + l.p) })), sub: t("notifSub", { f: l.farm, kg: l.kg, p: tl(l.price[0]) }) };
 }
 function footer() {
   return `<p class="foot"><a href="./hakkinda/">${esc(t("about"))}</a><a href="./kendin-topla/">${esc(t("how"))}</a><a href="./pazar-kutusu/">${esc(t("boxInfo"))}</a><a href="./ciftciler-icin/">${esc(t("forFarmers"))}</a><a href="./hakkinda/#yasal">${esc(t("legal"))}</a><br>${esc(t("foot"))}</p>`;
@@ -203,21 +215,21 @@ function footer() {
 
 function viewDetail(l) {
   if (!l) return `<p class="err">${esc(t("soldOut"))}</p>`;
-  const sizes = ["S", "M", "L"].map((s, i) => `<input type="radio" name="size" id="sz${s}" value="${i}" ${i === 1 ? "checked" : ""}><label for="sz${s}">${esc(t("basket" + s))} · <b class="nw">${esc(tl(l.price[i]))}</b><span>${esc(t("basket" + s + "n"))}</span></label>`).join("");
+  const sizes = ["S", "M", "L"].map((s, i) => `<input type="radio" name="size" id="sz${s}" value="${i}" ${i === 1 ? "checked" : ""}><label for="sz${s}">${esc(t("basket" + s))}<b class="nw">${esc(tl(l.price[i]))}</b><span>${esc(t("basket" + s + "n"))}</span></label>`).join("");
   const firstOpen = l.slots.findIndex((s) => s[2] > 0);
   const slots = l.slots.map((s, i) => `<input type="radio" name="slot" id="sl${i}" value="${i}" ${s[2] === 0 ? "disabled" : ""} ${i === firstOpen ? "checked" : ""}><label for="sl${i}">${esc(s[0])}<span>${s[2] ? esc(t("slotLeft", { n: s[2] })) : esc(t("full"))}</span></label>`).join("");
   const off = firstOpen < 0 || l.kg <= 0;
-  return `<div class="hero"><img src="./img/${esc(l.img)}" alt="" width="1200" height="750"/></div>
-    <div class="row"><h3 class="ptitle">${EMOJI[l.p]} ${esc(t("P_" + l.p))}</h3><span class="price big">${esc(dist(l.m))} ${esc(t("away"))}</span></div>
-    <span class="status ${l.st === "az" ? "low" : l.st === "son" ? "last" : ""}"><i aria-hidden="true"></i>${esc(t("st_" + l.st))} · ${esc(t("left", { kg: l.kg }))} · ${esc(t("updated", { m: l.upd }))}</span>
+  return `<div class="hero"><img src="./img/${esc(l.img)}" alt="" width="1200" height="825"/><span class="tag">${esc(t("P_" + l.p))}<small>${esc(t("from", { p: tl(l.price[0]) }))}</small></span></div>
+    <div class="row"><h3 class="ptitle">${ico(l.p)}${esc(t("P_" + l.p))}</h3><span class="price big">${esc(dist(l.m))} ${esc(t("away"))}</span></div>
+    <span class="status ${l.st === "az" ? "low" : l.st === "son" ? "last" : ""}"><i aria-hidden="true"></i>${esc(t("st_" + l.st))}, ${esc(t("left", { kg: l.kg }))}</span><p class="meta">${esc(t("updated", { who: l.who.split(" ")[0], m: l.upd }))}</p>
     <div class="panel mt16"><div class="farmer"><span class="avatar" aria-hidden="true">${esc(l.who.charAt(0))}</span><div><b>${esc(l.farm)}</b><p class="meta">${esc(t("farmer"))}: ${esc(l.who)}</p></div></div>
-      <span class="badge">🌱 ${esc(t("vegan"))}</span><p class="fine">“${esc(L(l.note))}”</p></div>
+      <p class="handnote">“${esc(L(l.note))}”</p><span class="badge">${esc(t("vegan"))}</span></div>
     <form id="buy" novalidate>
       <fieldset><legend>${esc(t("basket"))}</legend><div class="seg">${sizes}</div></fieldset>
-      <fieldset><legend>${esc(t("slot"))} · ${esc(t("today"))}</legend><div class="seg">${slots}</div></fieldset>
-      <p class="ok">✅ ${esc(t("guarantee"))}</p><p class="note">🔒 ${esc(t("escrow"))}</p>
+      <fieldset><legend>${esc(cap(t("today")))}, ${esc(t("slot").toLocaleLowerCase(S.lang === "tr" ? "tr-TR" : "en-GB"))}</legend><div class="seg slots">${slots}</div></fieldset>
+      <p class="ok">${esc(t("guarantee"))}</p><p class="note">${esc(t("escrow"))}</p>
       ${S.credit ? `<p class="fine">${esc(t("walletCredit", { c: tl(S.credit) }))}</p>` : ""}
-      <label class="check"><input type="checkbox" id="consent" ${off ? "disabled" : ""}><span>${esc(t("consent"))} <a href="./hakkinda/#yasal">${esc(t("legalLink"))}</a></span></label>
+      <label class="check"><input type="checkbox" id="consent" ${off ? "disabled" : ""}><span>${esc(t("consent"))}</span></label><p class="fine"><a class="textlink" href="./hakkinda/#yasal">${esc(t("legalLink"))}</a></p>
       <button class="btn" id="paybtn" type="submit" disabled>${esc(off ? t("soldOut") : t("pay", { p: tl(l.price[1]) }))}</button>
       <p class="fine">${esc(t("payNote"))}</p>
     </form>`;
@@ -229,14 +241,14 @@ function viewTicket(k) {
   const ap = `https://maps.apple.com/?daddr=${l.lat},${l.lng}`, gm = `https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}`;
   const stCls = k.status === "active" ? "ok" : k.status === "used" ? "note" : "warn";
   return `<div class="ticket">
-      <p class="fine mt0">${esc(t("ticket"))} · ${esc(t(k.status))}</p>
+      <p class="fine mt0">${esc(t("ticket"))}, ${esc(t(k.status).toLocaleLowerCase(S.lang === "tr" ? "tr-TR" : "en-GB"))}</p>
       ${qr(k.code)}<code>${esc(k.code)}</code><p class="fine">${esc(t("showGate"))}</p>
-      <div class="tline"><span>${EMOJI[l.p] || ""} ${esc(t("P_" + l.p))}</span><b>${esc(t("basket" + "SML"[k.size]))}</b></div>
+      <div class="tline"><span>${esc(t("P_" + l.p))}</span><b>${esc(t("basket" + "SML"[k.size]))}</b></div>
       <div class="tline"><span>${esc(t("slot"))}</span><b>${esc(t("today"))} ${esc(k.slot)}</b></div>
       <div class="tline"><span>${esc(l.farm || "")}</span><b>${esc(tl(k.paid))}</b></div>
       <div class="tline"><span>${esc(t("gate"))}</span><b>${esc(L(l.gate) || "")}</b></div>
     </div>
-    <h3>${esc(t("exact"))} · ${esc(t("directions"))}</h3>
+    <h3>${esc(t("directions"))}</h3>
     <div class="split"><a class="btn dark" href="${ap}" target="_blank" rel="noopener">${esc(t("apple"))}</a><a class="btn ghost" href="${gm}" target="_blank" rel="noopener">${esc(t("google"))}</a></div>
     <p class="${stCls}">${esc(k.status === "active" ? t("escrow") : k.status === "used" ? t("scanned") : t("refundedMsg", { p: tl(k.paid) }))}</p>
     ${k.status === "active" ? `<button class="btn" type="button" data-scan="${esc(k.code)}">${esc(t("scan"))}</button>
@@ -246,7 +258,7 @@ function viewTicket(k) {
 
 function viewTickets() {
   const act = S.tickets.filter((k) => k.status === "active"), past = S.tickets.filter((k) => k.status !== "active");
-  const row = (k) => { const l = SEED.concat(S.mine).find((x) => x.id === k.id) || {}; return `<a class="panel cardlink" href="#bilet-${esc(k.code)}"><div class="row"><b>${EMOJI[l.p] || ""} ${esc(t("P_" + l.p))} · ${esc(l.farm || "")}</b><span class="badge m0">${esc(t(k.status))}</span></div><p class="meta">${esc(t("today"))} ${esc(k.slot)} · ${esc(k.code)} · ${esc(tl(k.paid))}</p></a>`; };
+  const row = (k) => { const l = SEED.concat(S.mine).find((x) => x.id === k.id) || {}; return `<a class="panel cardlink" href="#bilet-${esc(k.code)}"><div class="row"><b>${esc(t("P_" + l.p))}, ${esc(l.farm || "")}</b><span class="badge m0">${esc(t(k.status))}</span></div><p class="meta">${esc(cap(t("today")))} ${esc(k.slot)}, ${esc(tl(k.paid))}</p></a>`; };
   return `<h2>${esc(t("tickets"))}</h2>${S.credit ? `<p class="ok">${esc(t("walletCredit", { c: tl(S.credit) }))}</p>` : ""}
     ${S.tickets.length ? "" : `<p class="empty">${esc(t("noTickets"))}</p><a class="btn" href="#yakin">${esc(t("goNear"))}</a>`}
     ${act.length ? `<h3>${esc(t("active"))}</h3><div class="stack">${act.map(row).join("")}</div>` : ""}
@@ -269,8 +281,8 @@ function viewBox() {
   const name = (k) => (ITEM[k] || [k, k])[S.lang === "tr" ? 0 : 1];
   if (!S.sub) {
     const f = FARMS.find((x) => x.id === boxDraft.farm);
-    const farms = FARMS.map((x) => `<input type="radio" name="bfarm" id="bf-${x.id}" value="${x.id}" ${x.id === boxDraft.farm ? "checked" : ""}><label for="bf-${x.id}">${esc(x.name)}<span>${esc(x.who)} · ${esc(dist(Math.round(x.km * 1000)))}</span></label>`).join("");
-    const sizes = ["S", "M", "L"].map((s, i) => `<input type="radio" name="bsize" id="bs${s}" value="${i}" ${i === boxDraft.size ? "checked" : ""}><label for="bs${s}">${esc(t("size" + s))} · <b class="nw">${esc(tl(BOXP[i]))}</b><span>${esc(t("size" + s + "n"))}</span></label>`).join("");
+    const farms = FARMS.map((x) => `<input type="radio" name="bfarm" id="bf-${x.id}" value="${x.id}" ${x.id === boxDraft.farm ? "checked" : ""}><label for="bf-${x.id}">${esc(x.name)}<span>${esc(x.who)}, ${esc(dist(Math.round(x.km * 1000)))}</span></label>`).join("");
+    const sizes = ["S", "M", "L"].map((s, i) => `<input type="radio" name="bsize" id="bs${s}" value="${i}" ${i === boxDraft.size ? "checked" : ""}><label for="bs${s}">${esc(t("size" + s))}<b class="nw">${esc(tl(BOXP[i]))}</b><span>${esc(t("size" + s + "n"))}</span></label>`).join("");
     const plans = [["weekly", "weeklyN"], ["flex", "flexN"]].map(([p, n]) => `<input type="radio" name="bplan" id="bp-${p}" value="${p}" ${p === boxDraft.plan ? "checked" : ""}><label for="bp-${p}">${esc(t(p))}<span>${esc(t(n))}</span></label>`).join("");
     const items = f.items.slice(0, 3 + boxDraft.size * 1 + 1);
     return `<div class="hero"><img src="./img/${esc(f.img)}" alt="" width="1200" height="750"/></div><h2>${esc(t("boxTitle"))}</h2><p class="lede">${esc(t("boxLede"))}</p>
@@ -279,8 +291,8 @@ function viewBox() {
         <fieldset><legend>${esc(t("size"))}</legend><div class="seg">${sizes}</div></fieldset>
         <fieldset><legend>${esc(t("plan"))}</legend><div class="seg">${plans}</div></fieldset>
         <h3>${esc(t("defaultBox"))}</h3><div class="panel">${items.map((k) => `<div class="boxitem"><span>${esc(name(k))}</span></div>`).join("")}</div>
-        <p class="note">📅 ${esc(t("cutoffAt"))} · ${esc(t("delWindow", { d: nextTimes(Date.now()).sun.toLocaleDateString(S.lang === "tr" ? "tr-TR" : "en-GB", { day: "numeric", month: "long" }) }))}</p>
-        <label class="check"><input type="checkbox" id="bconsent"><span>${esc(t("boxConsent"))} <a href="./hakkinda/#yasal">${esc(t("legalLink"))}</a></span></label>
+        <p class="note">${esc(t("cutoffAt"))}. ${esc(t("delWindow", { d: nextTimes(Date.now()).sun.toLocaleDateString(S.lang === "tr" ? "tr-TR" : "en-GB", { day: "numeric", month: "long" }) }))}</p>
+        <label class="check"><input type="checkbox" id="bconsent"><span>${esc(t("boxConsent"))}</span></label><p class="fine"><a class="textlink" href="./hakkinda/#yasal">${esc(t("legalLink"))}</a></p>
         <button class="btn" id="bstart" type="submit" disabled>${esc(boxDraft.plan === "weekly" ? t("subscribe", { p: tl(BOXP[boxDraft.size]) }) : t("order", { p: tl(BOXP[boxDraft.size]) }))}</button>
         <p class="fine">${esc(t("payNote"))}</p>
       </form>${footer()}`;
@@ -290,11 +302,11 @@ function viewBox() {
   const state = sub.cancelled ? `<p class="warn">${esc(t("cancelled"))}</p>` : sub.paused ? `<p class="warn">${esc(t("paused"))}</p>` : sub.skip ? `<p class="warn">${esc(t("skipped"))}</p>` : "";
   const editable = !nt.locked && !sub.cancelled && !sub.paused && !sub.skip;
   return `<h2>${esc(t("boxTitle"))}</h2>
-    <div class="panel"><div class="farmer"><span class="avatar" aria-hidden="true">${esc(f.who.charAt(0))}</span><div><b>${esc(f.name)}</b><p class="meta">${esc(t("size" + "SML"[sub.size]))} · ${esc(tl(BOXP[sub.size]))} · ${esc(t(sub.plan))}</p></div></div></div>
+    <div class="panel"><div class="farmer"><span class="avatar" aria-hidden="true">${esc(f.who.charAt(0))}</span><div><b>${esc(f.name)}</b><p class="meta">${esc(t("size" + "SML"[sub.size]))} kutu, ${esc(tl(BOXP[sub.size]))}, ${esc(t(sub.plan).toLocaleLowerCase(S.lang === "tr" ? "tr-TR" : "en-GB"))}</p></div></div></div>
     ${state}
     ${sub.cancelled ? `<button class="btn" type="button" id="bnew">${esc(t("subscribe", { p: tl(BOXP[sub.size]) }))}</button>` : `
     <h3>${esc(t("nextDelivery"))}</h3><p class="mt0"><b>${esc(t("delWindow", { d: date }))}</b></p>
-    <p class="${nt.locked ? "warn" : "note"}">${nt.locked ? esc(t("locked")) : `${esc(t("cutoff"))}: <span class="count" id="countdown">${esc(left(nt.cut - Date.now()))}</span> · ${esc(t("cutoffAt"))}`}</p>
+    <p class="${nt.locked ? "warn" : "note"}">${nt.locked ? esc(t("locked")) : `${esc(t("cutoff"))}: <span class="count" id="countdown">${esc(left(nt.cut - Date.now()))}</span>. ${esc(t("cutoffAt"))}`}</p>
     <h3>${esc(t("defaultBox"))}</h3><div class="panel">${sub.items.map((k, i) => `<div class="boxitem"><span>${esc(name(k))}</span>${editable ? `<button class="textlink" type="button" data-swap="${i}" aria-label="${esc(t("swap"))}: ${esc(name(k))}">${esc(t("swap"))}</button>` : ""}</div>`).join("")}</div>
     <button class="btn ${sub.skip ? "" : "ghost"}" type="button" id="bskip">${esc(sub.skip ? t("unskip") : t("skip"))}</button>
     <div class="split"><button class="btn ghost" type="button" id="bpause">${esc(sub.paused ? t("resume") : t("pause"))}</button>
@@ -303,7 +315,7 @@ function viewBox() {
 }
 
 function viewProfile() {
-  const chips = PRODUCTS.map((p) => `<button class="chip" type="button" data-pref="${p}" aria-pressed="${S.prefs.products.includes(p)}">${EMOJI[p]} ${esc(t("P_" + p))}</button>`).join("");
+  const chips = PRODUCTS.map((p) => `<button class="chip" type="button" data-pref="${p}" aria-pressed="${S.prefs.products.includes(p)}">${ico(p)}${esc(t("P_" + p))}</button>`).join("");
   const modes = [["instant", "instantN"], ["digest", "digestN"]].map(([m, n]) => `<input type="radio" name="pmode" id="pm-${m}" value="${m}" ${S.prefs.mode === m ? "checked" : ""}><label for="pm-${m}">${esc(t(m))}<span>${esc(t(n))}</span></label>`).join("");
   const langs = [["tr", "Türkçe"], ["en", "English"]].map(([c, n]) => `<input type="radio" name="plang" id="pl-${c}" value="${c}" ${S.lang === c ? "checked" : ""}><label for="pl-${c}">${n}</label>`).join("");
   return `<h2>${esc(t("profile"))}</h2><div class="panel"><div class="farmer"><span class="avatar" aria-hidden="true">M</span><div><b>${esc(t("guest"))}</b><p class="meta">${esc(S.district || t("loc"))}</p></div></div></div>
@@ -315,7 +327,7 @@ function viewProfile() {
     <fieldset><legend>${esc(t("delivery"))}</legend><div class="seg">${modes}</div></fieldset>
     <label class="switch"><span>${esc(t("quiet"))}</span><input type="checkbox" id="quiet" ${S.prefs.quiet ? "checked" : ""}></label>
     <button class="btn dark" type="button" id="push">${esc(t("enablePush"))}</button><p id="pushmsg" role="status"></p>
-    <a class="btn mt24" href="#ciftci">🧑‍🌾 ${esc(t("farmerMode"))}</a>
+    <a class="btn mt24" href="#ciftci">${esc(t("farmerMode"))}</a>
     <button class="btn ghost" type="button" id="reset">${esc(t("reset"))}</button>${footer()}`;
 }
 
@@ -329,7 +341,7 @@ function radiusSvg(r) {
   return `<svg class="radius" viewBox="0 0 280 280" aria-hidden="true"><rect width="280" height="280" rx="20" fill="#EAF3E4"/><circle cx="140" cy="140" r="${R.toFixed(1)}" fill="rgba(47,107,79,.14)" stroke="#2F6B4F" stroke-width="2" stroke-dasharray="6 5"/>${dots.join("")}<circle cx="140" cy="140" r="9" fill="#1A2E1C"/><path d="M140 129c3 2 4.5 4.6 4 7.4-2-.6-3.4-2-4-3.8-.6 1.8-2 3.2-4 3.8-.5-2.8 1-5.4 4-7.4z" fill="#C5E1A5"/></svg>`;
 }
 function viewFarmer() {
-  const chips = PRODUCTS.map((p) => `<button class="chip" type="button" data-fp="${p}" aria-pressed="${fDraft.p === p}">${EMOJI[p]} ${esc(t("P_" + p))}</button>`).join("");
+  const chips = PRODUCTS.map((p) => `<button class="chip" type="button" data-fp="${p}" aria-pressed="${fDraft.p === p}">${ico(p)}${esc(t("P_" + p))}</button>`).join("");
   const slots = SLOTS.map((s, i) => `<button class="chip" type="button" data-fs="${i}" aria-pressed="${fDraft.slots.includes(i)}">${s}</button>`).join("");
   const mine = S.mine.filter((m) => !m.closed);
   return `<p class="lede">${esc(t("fLede"))}</p>
@@ -346,12 +358,12 @@ function viewFarmer() {
     <label class="l" for="fnote">${esc(t("note"))}</label><input type="text" id="fnote" placeholder="${esc(t("notePh"))}" value="${esc(fDraft.note)}">
     <p id="fmsg" role="status"></p>
     <button class="btn" type="button" id="fpub">${esc(t("publish"))}</button>
-    ${mine.length ? `<h3>${esc(t("myListings"))}</h3><div class="stack">${mine.map((m) => `<div class="panel"><div class="row"><b>${EMOJI[m.p]} ${esc(t("P_" + m.p))} · ${esc(dist(m.r))}</b><span class="price">${esc(tl(m.price[0]))}+</span></div><button class="btn ghost" type="button" data-close="${esc(m.id)}">${esc(t("markDone"))}</button></div>`).join("")}</div>` : ""}`;
+    ${mine.length ? `<h3>${esc(t("myListings"))}</h3><div class="stack">${mine.map((m) => `<div class="panel"><div class="row"><b>${esc(t("P_" + m.p))}, ${esc(dist(m.r))}</b><span class="price">${esc(tl(m.price[0]))}+</span></div><button class="btn ghost" type="button" data-close="${esc(m.id)}">${esc(t("markDone"))}</button></div>`).join("")}</div>` : ""}`;
 }
 
 function viewNotifs() {
   if (!S.notifs.length) return `<p class="empty">${esc(t("noNotifs"))}</p>`;
-  return `<div class="stack">${S.notifs.map((n) => { const x = notifText(n); return `<a class="panel cardlink" href="#h-${esc(n.id)}"><b>${EMOJI[n.p] || ""} ${esc(x.title)}</b><p class="meta">${esc(x.sub)}</p></a>`; }).join("")}</div>`;
+  return `<div class="stack">${S.notifs.map((n) => { const x = notifText(n); return `<a class="panel cardlink" href="#h-${esc(n.id)}"><b>${esc(x.title)}</b><p class="meta">${esc(x.sub)}</p></a>`; }).join("")}</div>`;
 }
 function viewLoc() {
   return `<p class="lede">${esc(t("locLede"))}</p><button class="btn" type="button" id="gps">${esc(t("useGps"))}</button><p id="gpsmsg" role="status"></p>
@@ -466,7 +478,7 @@ function askPush() {
     Notification.requestPermission().then((p) => {
       if (p !== "granted") return show("pushNo", "warn");
       show("pushOk", "ok");
-      const l = SEED[0], title = "GreenPick", body = t("notifTitle", { e: EMOJI[l.p], d: dist(l.m), p: t("p_" + l.p) });
+      const l = SEED[0], title = "GreenPick", body = cap(t("notifTitle", { d: dist(l.m), p: t("p_" + l.p) }));
       if (navigator.serviceWorker && navigator.serviceWorker.ready) navigator.serviceWorker.ready.then((r) => r.showNotification(title, { body, icon: "./icon-180.png", data: { url: "./#h-" + l.id } })).catch(() => { try { new Notification(title, { body }); } catch (e) {} });
       else new Notification(title, { body });
     }).catch(() => show("pushNA", "warn"));
@@ -523,7 +535,7 @@ document.addEventListener("click", (e) => {
   const sh = e.target.closest("[data-share]");
   if (sh) {
     const k = S.tickets.find((x) => x.code === sh.dataset.share), l = SEED.concat(S.mine).find((x) => x.id === k.id);
-    const text = `GreenPick ${t("ticket")} ${k.code} · ${l.farm} · ${t("today")} ${k.slot} · https://maps.apple.com/?daddr=${l.lat},${l.lng}`;
+    const text = `GreenPick ${t("ticket")} ${k.code}\n${l.farm}, ${t("today")} ${k.slot}\nhttps://maps.apple.com/?daddr=${l.lat},${l.lng}`;
     const done = () => live(t("shared"));
     try { if (navigator.share) { navigator.share({ title: "GreenPick", text }).catch(() => {}); } else navigator.clipboard.writeText(text).then(done, done); } catch (err) { done(); }
   }
@@ -546,5 +558,5 @@ function seedNotif() {
 }
 render();
 setTimeout(seedNotif, 1500);
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js?v=gp18").catch(() => {});
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js?v=gp19").catch(() => {});
 }
