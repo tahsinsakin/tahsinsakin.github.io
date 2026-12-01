@@ -14,8 +14,8 @@ const T = {
     farmer: "Çiftçi", basket: "Sepet seç", basketS: "Küçük", basketM: "Orta", basketL: "Büyük",
     basketSn: "~1 kg", basketMn: "~2 kg", basketLn: "~4 kg", slot: "Saat dilimi", slotLeft: "{n} yer", full: "Dolu",
     guarantee: "Gittiğinde ürün kalmamışsa paran geri, üstüne 25 ₺ de bizden.",
-    escrow: "Paran biz de durur, sen kapıda biletini gösterince çiftçiye geçer.",
-    consent: "Ön bilgilendirme formunu ve mesafeli satış sözleşmesini okudum, kabul ediyorum.", legalLink: "Sözleşme metinlerini oku",
+    escrow: "Paran bizde durur, sen kapıda biletini gösterince çiftçiye geçer.",
+    needConsent: "Devam etmek için yukarıdaki kutuyu işaretle: sözleşmeyi okuduğunu onaylaman gerekiyor.", consent: "Ön bilgilendirme formunu ve mesafeli satış sözleşmesini okudum, kabul ediyorum.", legalLink: "Sözleşme metinlerini oku",
     pay: "{p} öde, bileti al", payNote: "Demo: gerçek kart bilgisi istenmez, para çekilmez.", credit: "{c} kredi düşüldü",
     soldOut: "Bu ilan tükendi.", tickets: "Biletlerim", ticket: "Hasat Bileti", noTickets: "Henüz biletin yok. Bugün bahçelerde ne var, bir bak.",
     goNear: "Yakınındaki hasada bak", active: "Aktif", used: "Kullanıldı", refunded: "İade edildi", past: "Geçmiş",
@@ -65,7 +65,7 @@ const T = {
     basketSn: "~1 kg", basketMn: "~2 kg", basketLn: "~4 kg", slot: "Time slot", slotLeft: "{n} spots", full: "Full",
     guarantee: "Can't find it, money back: if the crop is gone, one tap refunds you plus ₺25 credit.",
     escrow: "Your payment is held and released to the farmer when your ticket is scanned at the gate.",
-    consent: "I have read and accept the pre-contract information and the distance sales agreement.", legalLink: "Read the documents",
+    needConsent: "Tick the box above to continue: you need to confirm you've read the agreement.", consent: "I have read and accept the pre-contract information and the distance sales agreement.", legalLink: "Read the documents",
     pay: "Pay {p}, get ticket", payNote: "Demo: no card details, no money taken.", credit: "{c} credit applied",
     soldOut: "This listing is sold out.", tickets: "My tickets", ticket: "Harvest Ticket", noTickets: "No tickets yet. Browse the harvest near you.",
     goNear: "See harvest nearby", active: "Active", used: "Used", refunded: "Refunded", past: "Past",
@@ -229,8 +229,9 @@ function viewDetail(l) {
       <fieldset><legend>${esc(cap(t("today")))}, ${esc(t("slot").toLocaleLowerCase(S.lang === "tr" ? "tr-TR" : "en-GB"))}</legend><div class="seg slots">${slots}</div></fieldset>
       <p class="ok">${esc(t("guarantee"))}</p><p class="note">${esc(t("escrow"))}</p>
       ${S.credit ? `<p class="fine">${esc(t("walletCredit", { c: tl(S.credit) }))}</p>` : ""}
-      <label class="check"><input type="checkbox" id="consent" ${off ? "disabled" : ""}><span>${esc(t("consent"))}</span></label><p class="fine"><a class="textlink" href="./hakkinda/#yasal">${esc(t("legalLink"))}</a></p>
-      <button class="btn" id="paybtn" type="submit" disabled>${esc(off ? t("soldOut") : t("pay", { p: tl(l.price[1]) }))}</button>
+      <label class="check" id="consent-row"><input type="checkbox" id="consent" aria-describedby="consent-err" ${off ? "disabled" : ""}><span>${esc(t("consent"))}</span></label><p class="fine"><a class="textlink" href="./hakkinda/#yasal">${esc(t("legalLink"))}</a></p>
+      <p class="err" id="consent-err" role="alert" hidden></p>
+      <button class="btn" id="paybtn" type="submit" ${off ? "disabled" : ""}>${esc(off ? t("soldOut") : t("pay", { p: tl(l.price[1]) }))}</button>
       <p class="fine">${esc(t("payNote"))}</p>
     </form>`;
 }
@@ -292,8 +293,9 @@ function viewBox() {
         <fieldset><legend>${esc(t("plan"))}</legend><div class="seg">${plans}</div></fieldset>
         <h3>${esc(t("defaultBox"))}</h3><div class="panel">${items.map((k) => `<div class="boxitem"><span>${esc(name(k))}</span></div>`).join("")}</div>
         <p class="note">${esc(t("cutoffAt"))}. ${esc(t("delWindow", { d: nextTimes(Date.now()).sun.toLocaleDateString(S.lang === "tr" ? "tr-TR" : "en-GB", { day: "numeric", month: "long" }) }))}</p>
-        <label class="check"><input type="checkbox" id="bconsent"><span>${esc(t("boxConsent"))}</span></label><p class="fine"><a class="textlink" href="./hakkinda/#yasal">${esc(t("legalLink"))}</a></p>
-        <button class="btn" id="bstart" type="submit" disabled>${esc(boxDraft.plan === "weekly" ? t("subscribe", { p: tl(BOXP[boxDraft.size]) }) : t("order", { p: tl(BOXP[boxDraft.size]) }))}</button>
+        <label class="check" id="bconsent-row"><input type="checkbox" id="bconsent" aria-describedby="bconsent-err"><span>${esc(t("boxConsent"))}</span></label><p class="fine"><a class="textlink" href="./hakkinda/#yasal">${esc(t("legalLink"))}</a></p>
+        <p class="err" id="bconsent-err" role="alert" hidden></p>
+        <button class="btn" id="bstart" type="submit">${esc(boxDraft.plan === "weekly" ? t("subscribe", { p: tl(BOXP[boxDraft.size]) }) : t("order", { p: tl(BOXP[boxDraft.size]) }))}</button>
         <p class="fine">${esc(t("payNote"))}</p>
       </form>${footer()}`;
   }
@@ -414,14 +416,22 @@ function markRead(id) { let ch = false; S.notifs.forEach((n) => { if (n.id === i
 function go(hash) { if (location.hash === hash) render(); else location.hash = hash; }
 
 /* ---------- Etkileşimler ---------- */
+function needConsent(box, errId, rowId) {
+  const err = $(errId), row = $(rowId);
+  err.textContent = t("needConsent"); err.hidden = false;
+  box.setAttribute("aria-invalid", "true"); row.classList.add("missing");
+  row.scrollIntoView({ block: "center", behavior: "smooth" }); box.focus({ preventScroll: true });
+}
+function clearConsent(box, errId, rowId) { if (box.checked) { $(errId).hidden = true; box.removeAttribute("aria-invalid"); $(rowId).classList.remove("missing"); } }
 function bindDetail(l) {
   if (!l) return;
   const f = $("buy"), btn = $("paybtn"), c = $("consent");
   const price = () => l.price[+f.querySelector("[name=size]:checked").value];
-  const upd = () => { const p = price(); const use = Math.min(S.credit, p); btn.textContent = t("pay", { p: tl(p - use) }) + (use ? " (" + t("credit", { c: tl(use) }) + ")" : ""); btn.disabled = !c.checked || !f.querySelector("[name=slot]:checked"); };
-  f.addEventListener("change", upd); upd();
+  const upd = () => { const p = price(); const use = Math.min(S.credit, p); btn.textContent = t("pay", { p: tl(p - use) }) + (use ? " (" + t("credit", { c: tl(use) }) + ")" : ""); };
+  f.addEventListener("change", (e) => { upd(); if (e.target === c) clearConsent(c, "consent-err", "consent-row"); }); upd();
   f.addEventListener("submit", (e) => {
     e.preventDefault(); if (btn.disabled) return;
+    if (!c.checked) { needConsent(c, "consent-err", "consent-row"); return; }
     const size = +f.querySelector("[name=size]:checked").value, si = +f.querySelector("[name=slot]:checked").value;
     const p = price(), use = Math.min(S.credit, p); S.credit -= use;
     const code = "GP-" + Math.random().toString(36).slice(2, 6).toUpperCase();
@@ -439,11 +449,11 @@ function bindBox() {
       if (e.target.name === "bfarm") boxDraft.farm = e.target.value;
       if (e.target.name === "bsize") boxDraft.size = +e.target.value;
       if (e.target.name === "bplan") boxDraft.plan = e.target.value;
-      if (e.target.id === "bconsent") { btn.disabled = !e.target.checked; return; }
-      const keep = $("bconsent").checked; render(); $("bconsent").checked = keep; $("bstart").disabled = !keep;
+      if (e.target.id === "bconsent") { clearConsent(e.target, "bconsent-err", "bconsent-row"); return; }
+      const keep = $("bconsent").checked; render(); $("bconsent").checked = keep;
       const el = document.querySelector(`[name=${e.target.name}]:checked`); if (el) el.focus();
     });
-    f.addEventListener("submit", (e) => { e.preventDefault(); if (btn.disabled) return; const fm = FARMS.find((x) => x.id === boxDraft.farm); S.sub = { farm: fm.id, size: boxDraft.size, plan: boxDraft.plan, items: fm.items.slice(0, 4 + boxDraft.size), skip: false, paused: false, cancelled: false }; save(); render(); live(t("boxTitle")); });
+    f.addEventListener("submit", (e) => { e.preventDefault(); const bc = $("bconsent"); if (!bc.checked) { needConsent(bc, "bconsent-err", "bconsent-row"); return; } const fm = FARMS.find((x) => x.id === boxDraft.farm); S.sub = { farm: fm.id, size: boxDraft.size, plan: boxDraft.plan, items: fm.items.slice(0, 4 + boxDraft.size), skip: false, paused: false, cancelled: false }; save(); render(); live(t("boxTitle")); });
     return;
   }
   const s = S.sub;

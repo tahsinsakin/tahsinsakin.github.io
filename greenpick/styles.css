@@ -166,3 +166,4 @@ h3.ptitle svg{width:32px;height:32px}
 .seg label .nw{display:block}
 .photo img,.hero img{height:auto}.hcard.big .photo img{aspect-ratio:4/3}
 .seg.slots{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.check.missing{padding:10px 12px;margin-inline:-12px;border-radius:8px;background:var(--errbg);outline:2px solid var(--tomato)}.check.missing input{outline:2px solid var(--tomato);outline-offset:2px}
