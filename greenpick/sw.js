@@ -1,4 +1,4 @@
-const CACHE = "greenpick-iphone-v18";
+const CACHE = "greenpick-iphone-v18b";
 const ASSETS = [
   "./",
   "./index.html",
@@ -12,7 +12,7 @@ const ASSETS = [
   "./img/tomatoes.jpg",
   "./img/greens.jpg",
   "./img/parsley.jpg",
-  "./img/beans.jpg",
+  "./img/green-beans.jpg",
   "./img/farm-sunrise.jpg",
   "./img/farm-anatolia.jpg"
 ];

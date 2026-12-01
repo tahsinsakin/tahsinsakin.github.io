@@ -105,14 +105,14 @@ const T = {
 };
 const EMOJI = { cilek: "🍓", domates: "🍅", yesillik: "🥬", fasulye: "🫛", maydanoz: "🌿" };
 const PRODUCTS = ["cilek", "domates", "yesillik", "fasulye", "maydanoz"];
-const IMG = { cilek: "strawberries.jpg", domates: "tomatoes.jpg", yesillik: "greens.jpg", fasulye: "beans.jpg", maydanoz: "parsley.jpg" };
+const IMG = { cilek: "strawberries.jpg", domates: "tomatoes.jpg", yesillik: "greens.jpg", fasulye: "green-beans.jpg", maydanoz: "parsley.jpg" };
 
 /* Demo verisi: kurgusal bahçeler, Ankara çevresi */
 const SEED = [
   { id: "dikmen-cilek", p: "cilek", farm: "Dikmen Vadisi Bahçesi", who: "Ayşe Kaya", m: 300, st: "bol", kg: 18, upd: 12, img: "strawberries.jpg", price: [90, 160, 280], lat: 39.8892, lng: 32.8461, gate: { tr: "Vadi yolu 14, yeşil bahçe kapısı", en: "Vadi Rd 14, green garden gate" }, note: { tr: "Kasalar kapının yanında. Dalında yemek serbest!", en: "Crates by the gate. Tasting on the plant is free!" }, slots: [["10:00–11:00", 6, 2], ["11:00–12:00", 6, 5], ["16:00–17:00", 6, 6], ["17:00–18:00", 6, 6]] },
   { id: "incek-domates", p: "domates", farm: "İncek Bostanı", who: "Mehmet Demir", m: 850, st: "az", kg: 9, upd: 34, img: "tomatoes.jpg", price: [70, 120, 210], lat: 39.8270, lng: 32.7395, gate: { tr: "Bostan sokak sonu, ahşap kapı", en: "End of Bostan St, wooden gate" }, note: { tr: "Domatesleri saplarıyla koparın lütfen.", en: "Please pick tomatoes with the stem." }, slots: [["09:00–10:00", 4, 1], ["17:00–18:00", 4, 3]] },
   { id: "oran-yesillik", p: "yesillik", farm: "Oran Hobi Bahçeleri", who: "Zeynep Arslan", m: 1200, st: "bol", kg: 25, upd: 5, img: "greens.jpg", price: [45, 80, 140], lat: 39.8550, lng: 32.8290, gate: { tr: "Parsel 7, mavi tabela", en: "Plot 7, blue sign" }, note: { tr: "Makas ve poşet bizden.", en: "Scissors and bags provided." }, slots: [["08:00–09:00", 8, 8], ["18:00–19:00", 8, 4]] },
-  { id: "golbasi-fasulye", p: "fasulye", farm: "Gölbaşı Ekoloji Çiftliği", who: "Hasan ve Elif Yıldız", m: 4800, st: "bol", kg: 40, upd: 58, img: "beans.jpg", price: [60, 110, 190], lat: 39.7920, lng: 32.8060, gate: { tr: "Mogan yolu 3. km, çiftlik tabelası", en: "Mogan road km 3, farm sign" }, note: { tr: "Otopark girişte. Çocuklar için gölgelik var.", en: "Parking at the entrance. Shaded area for kids." }, slots: [["10:00–12:00", 10, 7], ["14:00–16:00", 10, 10]] },
+  { id: "golbasi-fasulye", p: "fasulye", farm: "Gölbaşı Ekoloji Çiftliği", who: "Hasan ve Elif Yıldız", m: 4800, st: "bol", kg: 40, upd: 58, img: "green-beans.jpg", price: [60, 110, 190], lat: 39.7920, lng: 32.8060, gate: { tr: "Mogan yolu 3. km, çiftlik tabelası", en: "Mogan road km 3, farm sign" }, note: { tr: "Otopark girişte. Çocuklar için gölgelik var.", en: "Parking at the entrance. Shaded area for kids." }, slots: [["10:00–12:00", 10, 7], ["14:00–16:00", 10, 10]] },
   { id: "mogan-cilek", p: "cilek", farm: "Mogan Çilek Tarlası", who: "Kemal Öz", m: 6500, st: "son", kg: 3, upd: 20, img: "strawberries-2.jpg", price: [85, 150, 260], lat: 39.7760, lng: 32.7900, gate: { tr: "Göl kenarı, sarı kapı", en: "Lakeside, yellow gate" }, note: { tr: "Son sıralar kaldı, erken gelin.", en: "Last rows left, come early." }, slots: [["09:00–10:00", 5, 1]] }
 ];
 const FARMS = [
